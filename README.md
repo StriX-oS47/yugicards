@@ -1,4 +1,4 @@
-# Anime Duel v0.17 — themed duel arenas and presentation effects
+# Anime Duel v0.18
 
 A standalone multiplayer-first anime card duel game inspired by the classic Power of Chaos and Tag Force experience. This is a new game with its own engine, networking and presentation, not a direct port. It does not require Power of Chaos to be installed during development. Original game assets/card data are deferred; the repository does not redistribute Konami assets.
 
@@ -13,7 +13,7 @@ A standalone multiplayer-first anime card duel game inspired by the classic Powe
 ## Project structure
 
 ```text
-client/godot/                 Godot 4 PC and Android client shells
+client/godot/                 Godot 4 PC host display (phones use the browser controller)
 server/AnimeDuel.Server/      ASP.NET Core authoritative server
  data/                         Card schema and sample placeholder collection
  docs/                         Architecture, rules, protocol, security and roadmap
@@ -22,7 +22,7 @@ server/AnimeDuel.Server/      ASP.NET Core authoritative server
 
 ## Current status
 
-**v0.17 is an early multiplayer duel prototype with the first selectable visual theme pack; it is not yet a complete finished game.** The server supports room creation, two player seats, role-scoped credentials, authenticated WebSockets and private/public snapshots. Two browser players can join, select from three original placeholder deck recipes and receive shuffled 20-card decks with five-card opening hands. The Godot PC host now creates its own room, authenticates with the display token and renders both sides of the battlefield, LP, pile counts and public face-up cards; hidden identities remain private. Players can Normal Summon or Set Level 4-or-lower monsters, Set Spells/Traps, Flip Summon a previously set monster, change a face-up monster's battle position once per turn, enter the Battle Phase, attack directly or target an opposing monster, and activate the sample Quick Recovery Spell after its set turn. Basic battle damage, monster destruction, Graveyard movement and LP updates are server-authoritative. The current effect implementation only handles the one original sample Spell; Trap response windows, chains, a full effect registry, complete tribute UI/rules, advanced battle timing, custom decks, Fusion, a full effect registry and cloud hosting remain unfinished. The Godot host now has five selectable character-inspired arena themes, matching card backs and event-driven summon/damage/phase flashes. The browser phone controller has the same five selectable arena/card-back themes and summon/battle banners. Theme selection is currently local to each display/controller and is not synchronized between devices. The Godot host still needs a real Windows runtime acceptance pass.
+**v0.18 is an early multiplayer duel prototype; it is not yet a complete finished game.** The server supports room creation, two player seats, role-scoped credentials, authenticated WebSockets and private/public snapshots. Two browser players can join, select from three original placeholder deck recipes and receive shuffled 20-card decks with five-card opening hands. The Godot PC host now creates its own room, authenticates with the display token and renders both sides of the battlefield, LP, pile counts and public face-up cards; hidden identities remain private. Players can Normal Summon or Set Level 4-or-lower monsters, Set Spells/Traps, Flip Summon a previously set monster, change a face-up monster's battle position once per turn, enter the Battle Phase, attack directly or target an opposing monster, and activate the sample Quick Recovery Spell after its set turn. Basic battle damage, monster destruction, Graveyard movement and LP updates are server-authoritative. The current effect implementation only handles the one original sample Spell; Trap response windows, chains, a full effect registry, complete tribute UI/rules, advanced battle timing, custom decks, Fusion, a full effect registry and cloud hosting remain unfinished. The Godot host now has five selectable character-inspired arena themes, matching card backs and event-driven summon/damage/phase flashes. The browser phone controller has the same five selectable arena/card-back themes and summon/battle banners. Theme selection is currently local to each display/controller and is not synchronized between devices. The Godot host still needs a real Windows runtime acceptance pass.
 
 Public snapshots expose face-up card details and zone occupancy, but never internal card-instance IDs or face-down identities. The owner-only private snapshot includes opaque references for their own field cards so their controller can submit legal field actions. Expired room cleanup invalidates credentials associated with expired matches.
 
@@ -80,10 +80,6 @@ Treat tokens as passwords; do not share screenshots containing them. The PC disp
 - Local/LAN use only at this stage. The server currently uses HTTP; do not expose it directly to the public internet. Cloud HTTPS/WSS hosting is a later milestone.
 - The Godot battlefield is the primary public-state display and automatically receives a display token. The browser host page remains available as a fallback/debug view. The player page shows live LP/turn status and private hand cards, and supports server-validated card placement, Flip Summon, position changes, Battle Phase entry, attacks, sample Spell activation and End Turn.
 
-## v0.14.1 hotfix
-
-The join request now accepts the optional `deckId` field used by the browser deck selector. Older clients that omit it continue to use the `balanced` starter deck.
-
 ## Local card pool
 
 Put card JSON files generated on your own PC (for example `data/cards/imported_placeholders.json`) next to `starter_cards.json` and the server loads them automatically; artwork keys are ignored. Run `python tools/preview_cards.py` first to see which cards will load and why others are skipped. Pick **Local Card Pool (random 20)** on the join screen to play with them. Monsters above Level 4 need tribute summons, which are not implemented yet, so the pool deck only uses Level 4 and below.
@@ -116,43 +112,8 @@ The browser player page shows private hand cards, supported field actions, deck 
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — complete implementation plan, current gaps, priorities and acceptance criteria.
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md) — version-by-version changes.
 - [`docs/PRODUCT_VISION.md`](docs/PRODUCT_VISION.md) — agreed product direction.
-- [`docs/GAME_RULES.md`](docs/GAME_RULES.md) and [`docs/GAME_RULES_MVP.md`](docs/GAME_RULES_MVP.md) — rules direction and provisional notes.
+- [`docs/GAME_RULES.md`](docs/GAME_RULES.md) — implemented prototype profile and rules direction.
+- [`docs/PRESENTATION.md`](docs/PRESENTATION.md) — display, browser themes and reaction design.
 - [`docs/NETWORK_PROTOCOL.md`](docs/NETWORK_PROTOCOL.md) — WebSocket and room protocol.
 - [`docs/SECURITY_AND_PRIVACY.md`](docs/SECURITY_AND_PRIVACY.md) — private-hand and session design.
 - [`docs/CARD_DATA_AND_IMPORT.md`](docs/CARD_DATA_AND_IMPORT.md) — card schema and deferred importer.
-
-
-## v0.17 — theme packs and duel event effects
-
-- Added five original, character-inspired theme packs: Pharaoh, Cyber Dragon, Red-Eyes, Toon World and Stardust.
-- Each pack includes an arena background and matching card-back artwork, generated as original assets rather than copied anime/card art.
-- Added a Godot host theme selector; it updates the arena, all face-down field cards, piles and hand card backs.
-- Added a browser controller theme selector with persistent local preference and matching arena/card-back artwork.
-- Added event-driven visual flashes/banners for monster summons, battle phase and LP damage.
-- Theme selection is currently local per device; synchronizing a room-wide theme remains future work.
-- Full Godot runtime validation remains outstanding.
-
-## v0.15 — Godot host battlefield and automatic room setup (historical; see docs/CHANGELOG.md for v0.16)
-
-- Replaced the Godot PC connection shell with a styled duel-board layout showing both players, LP, pile counts, five Monster Zones and five Spell/Trap Zones per side, turn and phase.
-- Godot now creates a room through the server API, receives the display credential and authenticates automatically over WebSocket.
-- The host displays the room code and a LAN join URL; clicking the code copies it. The public display never receives private hand identities.
-- Changed **Open Anime Duel Host.bat** to start the backend when needed and launch the Godot host instead of opening the browser lobby.
-- Kept the browser host lobby as an optional fallback via **Open Anime Duel Browser Lobby.bat**.
-- The phone player controller remains browser-based by design.
-- Runtime verification in Godot on Windows is still required; no Godot executable is available in this authoring environment.
-
-### v0.13 gameplay actions (historical)
-The active player can Normal Summon or Set a Level 4-or-lower monster and Set a Spell/Trap into an available zone. They can later Flip Summon, change battle position, enter Battle Phase, attack an opposing monster or attack directly, and activate the sample Quick Recovery Spell after its set turn. The server validates actions, resolves basic battle damage/destruction and updates the shared PC battlefield. Full tribute selection, Trap response timing and a general card-effect system are still incomplete.
-
-
-## v0.18 — controller themes corrected
-
-The Godot host battlefield has been restored to the familiar v0.16 presentation. Theme selection and artwork are now exclusively on the browser player controller, as requested. The five browser themes use matching arena backgrounds and illustrated card backs:
-- Pharaoh
-- Cyber Dragon
-- Red-Eyes
-- Toon World
-- Stardust
-
-Each phone remembers its own selected theme. The theme is a visual preference and does not change game rules or the Godot host display. The browser CSS now explicitly applies theme artwork and matching accent colours; the previous release only changed a `data-theme` attribute without defining the required theme styles.

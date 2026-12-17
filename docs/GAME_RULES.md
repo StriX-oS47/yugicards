@@ -1,5 +1,13 @@
 # Game rules direction
 
+## Current prototype profile (implemented)
+
+- 1v1, best-of-one; 8000 Life Points; five Monster Zones and five Spell/Trap Zones per player.
+- 20-card decks, 5-card opening hand, one draw at the start of each turn.
+- One Normal Summon/Set per turn; tribute summons (Level 5-6 = 1 tribute, Level 7+ = 2); Flip Summon; one battle-position change per monster per turn.
+- Battle Phase with direct attacks, monster attacks, trap response windows and a small effect vocabulary (see `data/cards/README.md`).
+- The 30-second action timer and Quick Duel presets below are not implemented yet.
+
 ## Default ruleset
 
 The default should be a classic-era rules profile, not modern Master Duel rules. Exact rulings and card legality must be pinned to a named historical profile before implementation is considered complete.

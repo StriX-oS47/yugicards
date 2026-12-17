@@ -2,7 +2,7 @@
 
 ## Topology
 
-The PC hosts the authoritative ASP.NET Core server and the PC display client. Android phones connect over the same Wi-Fi.
+The PC hosts the authoritative ASP.NET Core server and the PC display client. Phones connect over the same Wi-Fi using the browser controller served by the same server.
 
 ```text
 Phone A ─┐
@@ -15,7 +15,7 @@ Phone B ─┘                         │
 ## Components
 
 - Godot PC client: public battlefield, LP, turn state, animations, reactions and spectator rendering.
-- Godot Android client: private hand, action controls, prompts and reaction preference.
+- Browser phone controller (`wwwroot/join.html`, `controller.js`): private hand, action controls, prompts, theme choice.
 - ASP.NET Core server: room pairing, sessions, match state, turn engine, effect resolution, timers and event log.
 - Content database: card definitions and effect IDs. Artwork/audio are local optional assets, not included here.
 
@@ -29,7 +29,7 @@ Phone B ─┘                         │
 
 ## Authoritative state
 
-Server stores deck order, both hands, card instances/zones, LP, turn state, summon/set counters, chain stack, timers and result. Clients submit intents, never calculated outcomes. The current implementation is intentionally incomplete: only the end-turn action is wired.
+Server stores deck order, both hands, card instances/zones, LP, turn state, summon/set counters, chain stack, timers and result. Clients submit intents, never calculated outcomes. See `docs/ROADMAP.md` for what is still unimplemented.
 
 ## State projections
 

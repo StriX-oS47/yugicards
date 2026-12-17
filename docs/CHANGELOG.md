@@ -1,32 +1,4 @@
-## v0.17 — themed arenas and event presentation
-- Added five original theme packs: Pharaoh, Cyber Dragon, Red-Eyes, Toon World and Stardust.
-- Added matching arena backgrounds and card-back artwork for Godot and browser controllers.
-- Added theme selectors to the Godot host and browser phone controller; browser selection persists locally.
-- Added event-driven host flashes for monster summons, LP damage and battle-phase entry.
-- Added browser banners for monster summons and battle-phase entry, alongside existing LP delta indicators.
-- Theme choices are currently per-device, not synchronized through the room state.
-- Static source checks and browser JavaScript syntax checks pass; Godot runtime parsing and .NET build remain unverified in this environment.
-
-## v0.15 — Godot host battlefield and automatic room setup
-
-- Replaced the Godot PC connection shell with a styled battlefield showing both players, LP, pile counts, five Monster Zones and five Spell/Trap Zones per side, turn and phase.
-- Godot now creates a room through the REST API, authenticates the returned display token and receives public state over WebSocket.
-- Displays the room code and a LAN join URL; clicking the room code copies it.
-- Changed the main host launcher to start the server if needed and launch Godot rather than a browser.
-- Preserved the browser host lobby as a fallback launcher.
-- Runtime verification in Godot on Windows remains outstanding.
-
 # Changelog
-
-## v0.13 — First playable field actions
-- Added server-authoritative Normal Summon (face-up Attack Position) and Set Monster (face-down Defense Position).
-- Added setting Spell/Trap cards to an available Spell/Trap Zone.
-- Added active-player, Main Phase, card ownership/hand membership, card type, level, summon limit, zone index and occupancy validation.
-- Player controller now lets the player select a private hand card and issue the supported actions.
-- Public host battlefield updates through the existing state broadcast; face-down cards remain hidden.
-- Added xUnit coverage for monster summoning and invalid placement.
-- Spell/Trap activation, tribute summons, battle, position changes and card effects remain future work.
-
 
 ## v0.4 — room and session foundation
 
@@ -46,7 +18,6 @@
 - Made room expiry invalidate every remaining player/display credential for the expired match during cleanup/authentication.
 - Expanded source-contract checks for hidden zone IDs and expired-room credential cleanup.
 
-
 ## v0.6 — M1 test foundation
 
 - Added a .NET 8 xUnit test project covering room seats, invalid codes, expiry, one-use authentication, token rotation, turn ownership/stale-state checks, hidden public data and role-filtered WebSocket snapshots.
@@ -55,7 +26,6 @@
 - Made server bind address and port configurable through `ANIME_DUEL_BIND_ADDRESS` and `ANIME_DUEL_PORT`.
 - Updated setup and test instructions and marked M1 progress accurately.
 - Validation in this environment: Python source-contract checks pass; .NET tests/build and Godot runtime remain unverified because their toolchains are unavailable.
-
 
 ## v0.9 — first browser lobby
 
@@ -67,7 +37,6 @@
 - Added a LAN browser-host launcher and updated setup/roadmap documentation.
 - This is not yet a playable duel; browser private-hand UI, reconnect UX, spectators and cloud HTTPS/WSS deployment remain unfinished.
 
-
 ## v0.10 — browser player controller foundation
 
 - Replaced the connected-only player page with a responsive duel status/controller view.
@@ -77,7 +46,6 @@
 - Added sessionStorage persistence of the rotated reconnect token and automatic reconnect attempts after WebSocket closure.
 - Expanded source-contract checks for private-state handling, reconnect and end-turn message shape.
 - Actual card rendering, draw/deck setup, card actions, reconnect edge-case verification and cloud hosting remain unfinished.
-
 
 ## v0.11 — first server-side duel setup
 
@@ -90,7 +58,6 @@
 - Added automated test coverage for starting hands and the turn draw.
 - Placeholder deck composition deliberately repeats the three original sample card definitions; this is scaffolding, not a balanced or final card pool. Summons, battles, spell/trap activation, effects and full rules remain unimplemented.
 
-
 ## v0.12 — battlefield and starter deck foundations
 
 - Added a live PC host-browser battlefield showing both players, LP, phase/turn, five Monster Zones and five Spell/Trap Zones per side, and public pile counts.
@@ -100,13 +67,20 @@
 - Updated browser/security source checks and roadmap.
 - Not yet implemented: card placement, summoning, battle, custom deck building/saving, full Godot presentation or online deployment.
 
-
 ## v0.12.1 — join request deck selection fix
 
 - Fixed a compile-time contract mismatch: `JoinRoomRequest` now includes the optional `DeckId` field consumed by the join endpoint and sent by the browser deck selector.
 - Kept `DeckId` optional so older clients and API callers continue to join using the Balanced Training default.
 - Added a source-contract check for the request DTO/endpoint/browser agreement.
 
+## v0.13 — First playable field actions
+- Added server-authoritative Normal Summon (face-up Attack Position) and Set Monster (face-down Defense Position).
+- Added setting Spell/Trap cards to an available Spell/Trap Zone.
+- Added active-player, Main Phase, card ownership/hand membership, card type, level, summon limit, zone index and occupancy validation.
+- Player controller now lets the player select a private hand card and issue the supported actions.
+- Public host battlefield updates through the existing state broadcast; face-down cards remain hidden.
+- Added xUnit coverage for monster summoning and invalid placement.
+- Spell/Trap activation, tribute summons, battle, position changes and card effects remain future work.
 
 ## v0.14 — first battle and field interaction actions
 
@@ -118,6 +92,15 @@
 - Added player-controller controls for field actions and attack targeting.
 - Added xUnit coverage for direct attack and delayed Spell activation.
 - .NET build/xUnit execution remains pending because no .NET SDK is available in this authoring environment.
+
+## v0.15 — Godot host battlefield and automatic room setup
+
+- Replaced the Godot PC connection shell with a styled battlefield showing both players, LP, pile counts, five Monster Zones and five Spell/Trap Zones per side, turn and phase.
+- Godot now creates a room through the REST API, authenticates the returned display token and receives public state over WebSocket.
+- Displays the room code and a LAN join URL; clicking the room code copies it.
+- Changed the main host launcher to start the server if needed and launch Godot rather than a browser.
+- Preserved the browser host lobby as a fallback launcher.
+- Runtime verification in Godot on Windows remains outstanding.
 
 ## v0.16 — New Godot board, landscape phone controller, local card pool
 - Phone: hand cards are bigger and centred; tapping one enlarges it. Inspect overlay (OPP S/T, OPP GRAVE, MY GRAVE) lets you tap revealed cards to read them.
@@ -165,9 +148,22 @@ Server / data
 - Decks now include Level 5+ monsters (about a quarter) and fusion cards.
 - tests/engine: 42 rule checks (`dotnet run --project tests/engine` from the project root).
 
+## v0.17 — themed arenas and event presentation
+- Added five original theme packs: Pharaoh, Cyber Dragon, Red-Eyes, Toon World and Stardust.
+- Added matching arena backgrounds and card-back artwork for Godot and browser controllers.
+- Added theme selectors to the Godot host and browser phone controller; browser selection persists locally.
+- Added event-driven host flashes for monster summons, LP damage and battle-phase entry.
+- Added browser banners for monster summons and battle-phase entry, alongside existing LP delta indicators.
+- Theme choices are currently per-device, not synchronized through the room state.
+- Static source checks and browser JavaScript syntax checks pass; Godot runtime parsing and .NET build remain unverified in this environment.
 
 ## v0.18
 - Restored the Godot host battlefield scripts/card rendering to the v0.16 presentation.
 - Moved all five theme choices to the browser controller only.
 - Added actual CSS theme rules for battlefield artwork, card backs, borders, panels and phase highlights.
 - Kept themes local to each phone; no host-side theme changes.
+
+## Unreleased - repository cleanup
+- Removed unused files: Godot `assets/themes` (themes are browser-only since v0.18), the unreferenced Godot mobile controller stub, and a stray Python wheel served from `wwwroot`.
+- Merged `THEMES_AND_PRESENTATION.md` and `REACTIONS_AND_PRESENTATION.md` into `docs/PRESENTATION.md`; folded `GAME_RULES_MVP.md` into `GAME_RULES.md` with the values the server actually uses.
+- Removed release-note sections duplicated in the README; the changelog is now ordered by version.
