@@ -1,0 +1,51 @@
+/* Anime Duel web theme — matches the Godot battlefield (steel blue, navy panels, cyan glow). Loaded last. */
+:root{--bg:#10264a;--panel:#0a1a36;--panel2:#12305a;--line:#4aa8d8;--text:#edf3fb;--muted:#8fb4d6;--mint:#59c9f2;--blue:#8ff0ff;--red:#ff7b7b;--gold:#e8bd62;--cyan:#8ff0ff}
+body{color-scheme:dark;color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:
+ linear-gradient(#ffffff0f 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,#ffffff0f 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(180deg,#9fb6d0 0,#667f9f 55%,#3f5679 100%) fixed;background-attachment:fixed}
+.wrap{padding-top:22px}
+.brand{color:#8a5d0c;letter-spacing:.2em;text-shadow:0 1px 0 #0006}
+.hero h1{color:#0a1a36;text-shadow:0 1px 0 #ffffff55}.hero p{color:#17305a}
+.hero .muted,.hero p{font-weight:600}
+/* panels */
+.panel{background:linear-gradient(180deg,#12305a,#081530);border:3px solid #d7efff;border-radius:16px;box-shadow:0 0 0 2px #0a1a36,0 14px 34px #0006;color:var(--text)}
+.panel h2,.panel h3{color:var(--gold);letter-spacing:.04em}
+/* buttons */
+.button,#duelPanel .button:not(.secondary){background:linear-gradient(180deg,#59d6ff,#1f8fd0);color:#03182e;border:2px solid #d8fbff;border-radius:12px;font-weight:800;letter-spacing:.03em;box-shadow:0 0 12px #59c9f255;transition:filter .12s,transform .12s}
+.button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.button.secondary,#duelPanel .button.secondary{background:#0d2146;color:#9fd8ff;border:2px solid #3d86b8;box-shadow:none}
+.button:disabled,#duelPanel .button:disabled{opacity:.38;filter:grayscale(.4);box-shadow:none}
+/* inputs */
+.field,#duelPanel .field{background:#07142c;border:2px solid #3d86b8;border-radius:10px;color:var(--text)}
+.field:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #59c9f244}
+.label{color:var(--muted);letter-spacing:.12em;font-size:11px}
+.status{background:#07142c;border:2px solid #2b5f8c;color:var(--muted);border-radius:10px}
+.status.ok{color:#7bd8a4;border-color:#2c7a58}.status.error{color:var(--red);border-color:#8a3a3a}
+.code{color:#bff6ff;text-shadow:0 0 18px #59c9f288}
+.seat{background:#0a1a36;border:2px solid #2b5f8c;border-radius:12px}
+.token{background:#07142c;border:1px solid #2b5f8c;color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted)}
+a{color:var(--cyan)}
+hr{border-color:#2b5f8c!important}
+/* in-duel layout */
+#duelPanel{background:linear-gradient(180deg,#12305a,#081530)!important;border-color:#d7efff!important}
+#duelPanel>.row:first-child{border-bottom:1px solid #2b5f8c}
+#duelPanel .phase{background:#2a9fe0;border:2px solid #d8fbff;color:#03182e;box-shadow:0 0 12px #59c9f2aa;border-radius:12px}
+.duel-grid{gap:10px}
+.duel-player,.duel-player.active{background:#0a1a36;border:3px solid #4aa8d8;border-radius:999px;padding:10px 20px;position:relative}
+.duel-player.active{border-color:var(--cyan);box-shadow:0 0 14px #59e0ffaa}
+.duel-player .seat{background:none!important;border:0!important;color:var(--muted);font-size:10px}
+.duel-player .lp{color:#bff6ff;font-size:clamp(24px,7vw,34px);line-height:1.1;text-align:right;margin:2px 0;font-variant-numeric:tabular-nums}
+.duel-player .small{text-align:right;font-size:10px;color:var(--muted)}
+.duel-player>div:nth-child(2){font-size:13px;font-weight:700;color:#d8eeff;margin-top:-2px}
+.handbox{background:#0a1a36!important;border:2px solid #3d86b8!important;border-radius:12px}
+.handbox>.brand{color:var(--gold)}
+#cardPreview{background:#07142c;border-color:#2b5f8c}
+.handbox .hand-card.selected{border-color:var(--cyan)}
+#phaseStrip{display:flex;gap:6px;justify-content:center;margin:12px 0 2px}
+#phaseStrip span{flex:1;max-width:54px;text-align:center;padding:6px 0;border-radius:9px;border:2px solid #3d86b8;background:#0d2146;color:#79b6e0;font:800 12px/1 "Segoe UI",system-ui,sans-serif}
+#phaseStrip span.on{background:#2a9fe0;color:#fff;border-color:#d8fbff;box-shadow:0 0 12px #59c9f2cc}
+
+.panel .brand,.handbox>.brand{color:var(--gold)}
+html{min-height:100%;background:#3f5679}

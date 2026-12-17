@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg
+.mono/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local/secret/OS
+.env
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+
+# Locally imported card data (generated on your own PC)
+data/cards/imported_*.json

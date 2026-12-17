@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "definition": {
+    "id": "stable_card_id",
+    "printedName": "string",
+    "cardKind": "monster|spell|trap",
+    "monsterSubtype": "normal|effect|fusion|ritual|null",
+    "spellTrapSubtype": "normal|continuous|equip|field|quick_play|ritual|counter|null",
+    "level": "integer|null",
+    "attack": "integer|null",
+    "defense": "integer|null",
+    "attribute": "string|null",
+    "monsterType": "string|null",
+    "printedEffectText": "string",
+    "effectId": "registered_server_handler|null",
+    "rulesetTags": [
+      "classic_poc_era"
+    ],
+    "localArtworkKey": "string|null"
+  },
+  "instance": {
+    "instanceId": "unique_in_match",
+    "definitionId": "stable_card_id",
+    "ownerPlayerId": "player_id",
+    "controllerPlayerId": "player_id",
+    "zone": "deck|hand|monster|spell_trap|graveyard|banished|fusion_deck",
+    "zoneIndex": "integer|null",
+    "position": "face_up_attack|face_up_defense|face_down_defense|face_down_spell_trap"
+  }
+}

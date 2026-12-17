@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../data/cards/starter_cards.json" Link="data/cards/starter_cards.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../data/cards/*.json" Exclude="../../data/cards/starter_cards.json" Link="data/cards/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

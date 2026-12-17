@@ -1,0 +1,16 @@
+; Anime Duel client shell
+config_version=5
+
+[application]
+config/name="Anime Duel"
+run/main_scene="res://scenes/pc/Battlefield.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+environment/defaults/default_clear_color=Color(0.031, 0.051, 0.094, 1)
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

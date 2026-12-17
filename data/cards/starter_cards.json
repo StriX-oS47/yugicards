@@ -1,0 +1,30 @@
+[
+  {
+    "id": "monster_training_swordsman",
+    "name": "Training Swordsman",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1600,
+    "defense": 1200,
+    "attribute": "LIGHT",
+    "monsterType": "Warrior",
+    "effectId": null,
+    "description": "A straightforward starter monster."
+  },
+  {
+    "id": "spell_quick_recovery",
+    "name": "Quick Recovery",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "gain_lp_500",
+    "description": "Gain 500 Life Points."
+  },
+  {
+    "id": "trap_guardian_signal",
+    "name": "Guardian Signal",
+    "kind": "trap",
+    "speed": 2,
+    "effectId": "reduce_next_damage_500",
+    "description": "Reduce the next damage you take by 500."
+  }
+]

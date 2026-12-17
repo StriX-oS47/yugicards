@@ -1,0 +1,430 @@
+[
+  {
+    "id": "orig_monster_ember_cub",
+    "name": "Ember Cub",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1200,
+    "defense": 800,
+    "attribute": "FIRE",
+    "monsterType": "Beast",
+    "effectId": null,
+    "description": "An original Beast monster."
+  },
+  {
+    "id": "orig_monster_tide_scout",
+    "name": "Tide Scout",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1100,
+    "defense": 1300,
+    "attribute": "WATER",
+    "monsterType": "Aqua",
+    "effectId": null,
+    "description": "An original Aqua monster."
+  },
+  {
+    "id": "orig_monster_grove_sentinel",
+    "name": "Grove Sentinel",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1300,
+    "defense": 1600,
+    "attribute": "EARTH",
+    "monsterType": "Plant",
+    "effectId": null,
+    "description": "An original Plant monster."
+  },
+  {
+    "id": "orig_monster_gale_hawk",
+    "name": "Gale Hawk",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1400,
+    "defense": 700,
+    "attribute": "WIND",
+    "monsterType": "Winged Beast",
+    "effectId": null,
+    "description": "An original Winged Beast monster."
+  },
+  {
+    "id": "orig_monster_rune_apprentice",
+    "name": "Rune Apprentice",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1000,
+    "defense": 1200,
+    "attribute": "DARK",
+    "monsterType": "Spellcaster",
+    "effectId": null,
+    "description": "An original Spellcaster monster."
+  },
+  {
+    "id": "orig_monster_star_cleric",
+    "name": "Star Cleric",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1500,
+    "defense": 1400,
+    "attribute": "LIGHT",
+    "monsterType": "Spellcaster",
+    "effectId": null,
+    "description": "An original Spellcaster monster."
+  },
+  {
+    "id": "orig_monster_iron_hound",
+    "name": "Iron Hound",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1700,
+    "defense": 1000,
+    "attribute": "EARTH",
+    "monsterType": "Machine",
+    "effectId": null,
+    "description": "An original Machine monster."
+  },
+  {
+    "id": "orig_monster_bolt_drone",
+    "name": "Bolt Drone",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1300,
+    "defense": 900,
+    "attribute": "LIGHT",
+    "monsterType": "Machine",
+    "effectId": null,
+    "description": "An original Machine monster."
+  },
+  {
+    "id": "orig_monster_wyrmling_scout",
+    "name": "Wyrmling Scout",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1800,
+    "defense": 800,
+    "attribute": "FIRE",
+    "monsterType": "Dragon",
+    "effectId": null,
+    "description": "An original Dragon monster."
+  },
+  {
+    "id": "orig_monster_shade_imp",
+    "name": "Shade Imp",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1300,
+    "defense": 1000,
+    "attribute": "DARK",
+    "monsterType": "Fiend",
+    "effectId": null,
+    "description": "An original Fiend monster."
+  },
+  {
+    "id": "orig_monster_moss_fairy",
+    "name": "Moss Fairy",
+    "kind": "monster",
+    "level": 2,
+    "attack": 800,
+    "defense": 1400,
+    "attribute": "LIGHT",
+    "monsterType": "Fairy",
+    "effectId": null,
+    "description": "An original Fairy monster."
+  },
+  {
+    "id": "orig_monster_bone_soldier",
+    "name": "Bone Soldier",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1400,
+    "defense": 1200,
+    "attribute": "DARK",
+    "monsterType": "Zombie",
+    "effectId": null,
+    "description": "An original Zombie monster."
+  },
+  {
+    "id": "orig_monster_blade_dancer",
+    "name": "Blade Dancer",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1700,
+    "defense": 1100,
+    "attribute": "LIGHT",
+    "monsterType": "Warrior",
+    "effectId": null,
+    "description": "An original Warrior monster."
+  },
+  {
+    "id": "orig_monster_cave_brute",
+    "name": "Cave Brute",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1750,
+    "defense": 1000,
+    "attribute": "EARTH",
+    "monsterType": "Beast-Warrior",
+    "effectId": null,
+    "description": "An original Beast-Warrior monster."
+  },
+  {
+    "id": "orig_monster_river_serpent",
+    "name": "River Serpent",
+    "kind": "monster",
+    "level": 4,
+    "attack": 1500,
+    "defense": 1300,
+    "attribute": "WATER",
+    "monsterType": "Sea Serpent",
+    "effectId": null,
+    "description": "An original Sea Serpent monster."
+  },
+  {
+    "id": "orig_monster_dusk_archer",
+    "name": "Dusk Archer",
+    "kind": "monster",
+    "level": 3,
+    "attack": 1300,
+    "defense": 900,
+    "attribute": "DARK",
+    "monsterType": "Warrior",
+    "effectId": null,
+    "description": "An original Warrior monster."
+  },
+  {
+    "id": "orig_spell_healing_spring",
+    "name": "Healing Spring",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "gain_lp_500",
+    "description": "Gain 500 Life Points."
+  },
+  {
+    "id": "orig_spell_herbal_tea",
+    "name": "Herbal Tea",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "gain_lp_500",
+    "description": "Gain 500 Life Points."
+  },
+  {
+    "id": "orig_trap_soft_landing",
+    "name": "Soft Landing",
+    "kind": "trap",
+    "speed": 2,
+    "effectId": "reduce_next_damage_500",
+    "description": "Reduce the next damage you take by 500."
+  },
+  {
+    "id": "orig_trap_iron_wall",
+    "name": "Iron Wall",
+    "kind": "trap",
+    "speed": 2,
+    "effectId": "reduce_next_damage_500",
+    "description": "Reduce the next damage you take by 500."
+  },
+  {
+    "id": "orig_monster_flame_colossus",
+    "name": "Flame Colossus",
+    "kind": "monster",
+    "level": 5,
+    "attack": 2000,
+    "defense": 1200,
+    "attribute": "FIRE",
+    "monsterType": "Pyro",
+    "effectId": null,
+    "description": "Needs 1 tribute."
+  },
+  {
+    "id": "orig_monster_storm_roc",
+    "name": "Storm Roc",
+    "kind": "monster",
+    "level": 5,
+    "attack": 1900,
+    "defense": 1500,
+    "attribute": "WIND",
+    "monsterType": "Winged Beast",
+    "effectId": null,
+    "description": "Needs 1 tribute."
+  },
+  {
+    "id": "orig_monster_iron_titan",
+    "name": "Iron Titan",
+    "kind": "monster",
+    "level": 6,
+    "attack": 2400,
+    "defense": 1800,
+    "attribute": "EARTH",
+    "monsterType": "Machine",
+    "effectId": null,
+    "description": "Needs 1 tribute."
+  },
+  {
+    "id": "orig_monster_grave_king",
+    "name": "Grave King",
+    "kind": "monster",
+    "level": 6,
+    "attack": 2200,
+    "defense": 1400,
+    "attribute": "DARK",
+    "monsterType": "Zombie",
+    "effectId": null,
+    "description": "Needs 1 tribute."
+  },
+  {
+    "id": "orig_monster_abyss_dragon",
+    "name": "Abyss Dragon",
+    "kind": "monster",
+    "level": 7,
+    "attack": 2800,
+    "defense": 2000,
+    "attribute": "DARK",
+    "monsterType": "Dragon",
+    "effectId": null,
+    "description": "Needs 2 tributes."
+  },
+  {
+    "id": "orig_monster_blazing_wyrm_knight",
+    "name": "Blazing Wyrm Knight",
+    "kind": "monster",
+    "level": 7,
+    "attack": 2600,
+    "defense": 1900,
+    "attribute": "FIRE",
+    "monsterType": "Dragon",
+    "effectId": null,
+    "description": "Fusion: Wyrmling Scout + Blade Dancer.",
+    "fusionMaterials": [
+      "orig_monster_wyrmling_scout",
+      "orig_monster_blade_dancer"
+    ]
+  },
+  {
+    "id": "orig_monster_twin_star_sage",
+    "name": "Twin Star Sage",
+    "kind": "monster",
+    "level": 6,
+    "attack": 2300,
+    "defense": 2000,
+    "attribute": "LIGHT",
+    "monsterType": "Spellcaster",
+    "effectId": null,
+    "description": "Fusion: Star Cleric + Rune Apprentice.",
+    "fusionMaterials": [
+      "orig_monster_star_cleric",
+      "orig_monster_rune_apprentice"
+    ]
+  },
+  {
+    "id": "orig_monster_chrome_hound_dragon",
+    "name": "Chrome Hound Dragon",
+    "kind": "monster",
+    "level": 7,
+    "attack": 2700,
+    "defense": 2100,
+    "attribute": "EARTH",
+    "monsterType": "Machine",
+    "effectId": null,
+    "description": "Fusion: any Machine + any Dragon.",
+    "fusionMaterials": [
+      "@Machine",
+      "@Dragon"
+    ]
+  },
+  {
+    "id": "orig_spell_fusion_gate",
+    "name": "Fusion Gate",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "fusion",
+    "description": "Send the monsters listed on a Fusion Monster from your hand or field to the Graveyard, then Fusion Summon it."
+  },
+  {
+    "id": "orig_spell_twin_draw",
+    "name": "Twin Draw",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "draw:2",
+    "description": "Draw 2 cards."
+  },
+  {
+    "id": "orig_spell_lightning_burst",
+    "name": "Lightning Burst",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "burn:800",
+    "description": "Inflict 800 damage to your opponent."
+  },
+  {
+    "id": "orig_spell_void_sweep",
+    "name": "Void Sweep",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "destroy_all_monsters",
+    "description": "Destroy all monsters on the field."
+  },
+  {
+    "id": "orig_spell_revival_light",
+    "name": "Revival Light",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "revive",
+    "description": "Special Summon 1 monster from either Graveyard in face-up Attack Position."
+  },
+  {
+    "id": "orig_spell_power_surge",
+    "name": "Power Surge",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "boost_atk:700",
+    "description": "1 monster you control gains 700 ATK until the end of this turn."
+  },
+  {
+    "id": "orig_spell_sniper_bolt",
+    "name": "Sniper Bolt",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "destroy_target",
+    "description": "Destroy 1 monster your opponent controls."
+  },
+  {
+    "id": "orig_spell_break_seal",
+    "name": "Break Seal",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "destroy_opp_spelltraps",
+    "description": "Destroy all Spell and Trap Cards your opponent controls."
+  },
+  {
+    "id": "orig_spell_purge_wave",
+    "name": "Purge Wave",
+    "kind": "spell",
+    "speed": 1,
+    "effectId": "destroy_all_opp_monsters",
+    "description": "Destroy all monsters your opponent controls."
+  },
+  {
+    "id": "orig_trap_mirror_shield",
+    "name": "Mirror Shield",
+    "kind": "trap",
+    "speed": 2,
+    "effectId": "destroy_all_attackers",
+    "description": "When your opponent attacks: destroy all Attack Position monsters your opponent controls."
+  },
+  {
+    "id": "orig_trap_barrier_veil",
+    "name": "Barrier Veil",
+    "kind": "trap",
+    "speed": 2,
+    "effectId": "negate_attack",
+    "description": "When your opponent attacks: negate the attack."
+  },
+  {
+    "id": "orig_trap_spike_trap",
+    "name": "Spike Trap",
+    "kind": "trap",
+    "speed": 2,
+    "effectId": "destroy_attacker",
+    "description": "When your opponent attacks: destroy the attacking monster."
+  }
+]
