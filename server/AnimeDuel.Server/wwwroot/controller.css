@@ -255,3 +255,329 @@ body.in-duel[data-theme="toon_world"] .mini.back {background:#28174c url('/theme
 body.in-duel[data-theme="stardust"] .mini.back {background:#071631 url('/theme-art/stardust_back.webp') center/100% 100% no-repeat!important;border-color:#9bcaff!important}
 body.in-duel .mini.back:after {display:none!important}
 body.in-duel #topbar, body.in-duel #hand, body.in-duel #preview {backdrop-filter:blur(5px)}
+
+
+/* =====================================================================
+   v0.19 ENHANCED CONTROLLER-ONLY YUGIOH THEMES (Web Player Only)
+   Maps all 5 character-inspired UI themes onto existing controller DOM:
+   #topbar, .cap, #phaseStrip, #themePicker, #preview, .cell, .sbtn, #hand
+   Godot host window is intentionally NOT modified.
+   ===================================================================== */
+
+/* Shared transitions & polish */
+body.in-duel #topbar,
+body.in-duel #hand,
+body.in-duel #preview,
+body.in-duel .cap,
+body.in-duel .cell,
+body.in-duel .sbtn,
+body.in-duel #phaseStrip span,
+body.in-duel #themePicker {
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+/* 1. PHARAOH / EGYPTIAN GOLD (Yugi-inspired) */
+body.in-duel[data-theme="pharaoh"] {
+  --theme-accent: #f3c969;
+  --theme-accent-2: #b88122;
+  --theme-border: #d6a84a;
+  --theme-border-soft: rgba(214, 168, 74, 0.45);
+  --theme-panel: linear-gradient(180deg, rgba(44, 28, 12, 0.94), rgba(22, 13, 6, 0.96));
+  --theme-panel-solid: rgba(34, 21, 9, 0.95);
+  --theme-glow: 0 0 14px rgba(243, 201, 105, 0.65);
+  --theme-btn-bg: linear-gradient(180deg, #f6dc8d 0%, #c8922f 100%);
+  --theme-btn-color: #241606;
+  --theme-btn-end: linear-gradient(180deg, #ffdf73 0%, #d47b1e 100%);
+  --theme-cell-bg: rgba(48, 30, 10, 0.48);
+  --theme-cell-st: rgba(74, 52, 18, 0.45);
+  --theme-text: #fff3d1;
+  --theme-muted: #d9be82;
+}
+body.in-duel[data-theme="pharaoh"] #duelPanel {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(243, 201, 105, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(24, 14, 6, 0.45), rgba(14, 8, 4, 0.80)),
+    url('/theme-art/pharaoh_arena.webp') !important;
+}
+
+/* 2. CYBERPUNK KAIBACORP (Kaiba-inspired) */
+body.in-duel[data-theme="cyber_dragon"] {
+  --theme-accent: #65dcff;
+  --theme-accent-2: #1f8fd0;
+  --theme-border: #4fc8f5;
+  --theme-border-soft: rgba(79, 200, 245, 0.45);
+  --theme-panel: linear-gradient(180deg, rgba(5, 24, 48, 0.94), rgba(2, 12, 28, 0.96));
+  --theme-panel-solid: rgba(4, 18, 38, 0.95);
+  --theme-glow: 0 0 14px rgba(101, 220, 255, 0.72);
+  --theme-btn-bg: linear-gradient(180deg, #7be6ff 0%, #1c8ed4 100%);
+  --theme-btn-color: #02182e;
+  --theme-btn-end: linear-gradient(180deg, #bfefff 0%, #2a9fe0 100%);
+  --theme-cell-bg: rgba(4, 28, 56, 0.48);
+  --theme-cell-st: rgba(12, 48, 86, 0.45);
+  --theme-text: #eaf9ff;
+  --theme-muted: #8cd8f5;
+}
+body.in-duel[data-theme="cyber_dragon"] #duelPanel {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(101, 220, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(2, 18, 42, 0.42), rgba(2, 10, 28, 0.80)),
+    url('/theme-art/cyber_dragon_arena.webp') !important;
+}
+
+/* 3. TOON WORLD (Pegasus-inspired) */
+body.in-duel[data-theme="toon_world"] {
+  --theme-accent: #ffd77d;
+  --theme-accent-2: #e07ec2;
+  --theme-border: #f0a6db;
+  --theme-border-soft: rgba(240, 166, 219, 0.52);
+  --theme-panel: linear-gradient(180deg, rgba(60, 32, 88, 0.92), rgba(34, 18, 56, 0.95));
+  --theme-panel-solid: rgba(46, 26, 70, 0.94);
+  --theme-glow: 0 0 14px rgba(255, 215, 125, 0.72);
+  --theme-btn-bg: linear-gradient(180deg, #ff99c8 0%, #c060a8 100%);
+  --theme-btn-color: #2c0b2e;
+  --theme-btn-end: linear-gradient(180deg, #a8f0c6 0%, #3fb87e 100%);
+  --theme-cell-bg: rgba(74, 42, 104, 0.45);
+  --theme-cell-st: rgba(96, 56, 130, 0.45);
+  --theme-text: #fff5fc;
+  --theme-muted: #f2c9e8;
+}
+body.in-duel[data-theme="toon_world"] #duelPanel {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 215, 125, 0.18), transparent 55%),
+    linear-gradient(180deg, rgba(42, 20, 72, 0.34), rgba(22, 12, 48, 0.72)),
+    url('/theme-art/toon_world_arena.webp') !important;
+}
+
+/* 4. RED-EYES FURY (Joey-inspired) */
+body.in-duel[data-theme="red_eyes"] {
+  --theme-accent: #ff795d;
+  --theme-accent-2: #b8291e;
+  --theme-border: #e84c3d;
+  --theme-border-soft: rgba(232, 76, 61, 0.48);
+  --theme-panel: linear-gradient(180deg, rgba(48, 12, 14, 0.95), rgba(22, 4, 6, 0.97));
+  --theme-panel-solid: rgba(36, 9, 12, 0.95);
+  --theme-glow: 0 0 14px rgba(255, 100, 65, 0.72);
+  --theme-btn-bg: linear-gradient(180deg, #ff8566 0%, #b8281c 100%);
+  --theme-btn-color: #240404;
+  --theme-btn-end: linear-gradient(180deg, #ffb86c 0%, #cc4a18 100%);
+  --theme-cell-bg: rgba(54, 12, 10, 0.52);
+  --theme-cell-st: rgba(78, 20, 14, 0.46);
+  --theme-text: #ffede8;
+  --theme-muted: #f2a899;
+}
+body.in-duel[data-theme="red_eyes"] #duelPanel {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 90, 50, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(40, 8, 12, 0.42), rgba(22, 4, 8, 0.82)),
+    url('/theme-art/red_eyes_arena.webp') !important;
+}
+
+/* 5. STARDUST COSMIC (Yusei-inspired) */
+body.in-duel[data-theme="stardust"] {
+  --theme-accent: #9bcaff;
+  --theme-accent-2: #5b6ee1;
+  --theme-border: #6daeff;
+  --theme-border-soft: rgba(109, 174, 255, 0.48);
+  --theme-panel: linear-gradient(180deg, rgba(10, 22, 56, 0.94), rgba(5, 10, 30, 0.96));
+  --theme-panel-solid: rgba(7, 18, 44, 0.95);
+  --theme-glow: 0 0 14px rgba(155, 202, 255, 0.72);
+  --theme-btn-bg: linear-gradient(180deg, #b8dbff 0%, #4e7ae6 100%);
+  --theme-btn-color: #06102e;
+  --theme-btn-end: linear-gradient(180deg, #d7c7ff 0%, #6b5be0 100%);
+  --theme-cell-bg: rgba(12, 24, 64, 0.48);
+  --theme-cell-st: rgba(24, 38, 92, 0.46);
+  --theme-text: #eef5ff;
+  --theme-muted: #a6c4f0;
+}
+body.in-duel[data-theme="stardust"] #duelPanel {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(155, 202, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(5, 18, 48, 0.38), rgba(3, 8, 30, 0.82)),
+    url('/theme-art/stardust_arena.webp') !important;
+}
+
+/* Unified component styling driven by active theme variables */
+body.in-duel #topbar {
+  background: var(--theme-panel) !important;
+  border-bottom: 2px solid var(--theme-border) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+body.in-duel .cap {
+  background: rgba(0, 0, 0, 0.42) !important;
+  border-color: var(--theme-border) !important;
+}
+body.in-duel .cap small {
+  color: var(--theme-muted) !important;
+}
+body.in-duel .cap b {
+  color: var(--theme-text) !important;
+  text-shadow: 0 0 8px var(--theme-border-soft);
+}
+body.in-duel .cap.active {
+  border-color: var(--theme-accent) !important;
+  box-shadow: var(--theme-glow) !important;
+}
+
+body.in-duel #phaseStrip span {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-color: var(--theme-border-soft) !important;
+  color: var(--theme-muted) !important;
+}
+body.in-duel #phaseStrip span.on {
+  background: var(--theme-accent) !important;
+  border-color: #fff !important;
+  color: #101526 !important;
+  box-shadow: var(--theme-glow) !important;
+}
+
+body.in-duel #preview {
+  background: var(--theme-panel-solid) !important;
+  border-color: var(--theme-border) !important;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+}
+body.in-duel #pvText b {
+  color: var(--theme-accent) !important;
+}
+body.in-duel #pvText .meta {
+  color: var(--theme-muted) !important;
+}
+
+body.in-duel .zrow.mine:not(.st) .cell,
+body.in-duel .zrow.opp .cell {
+  background: var(--theme-cell-bg) !important;
+  border-color: var(--theme-border) !important;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+body.in-duel .zrow.st .cell {
+  background: var(--theme-cell-st) !important;
+  border-color: var(--theme-border-soft) !important;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+}
+body.in-duel .cell.pick {
+  border-color: var(--theme-accent) !important;
+  box-shadow: 0 0 0 2px var(--theme-accent), var(--theme-glow) !important;
+}
+
+body.in-duel .sbtn {
+  background: rgba(0, 0, 0, 0.45) !important;
+  border-color: var(--theme-border-soft) !important;
+  color: var(--theme-muted) !important;
+}
+body.in-duel .sbtn:not(:disabled) {
+  background: var(--theme-btn-bg) !important;
+  color: var(--theme-btn-color) !important;
+  border-color: var(--theme-accent) !important;
+  box-shadow: var(--theme-glow) !important;
+}
+body.in-duel .sbtn.end:not(:disabled) {
+  background: var(--theme-btn-end) !important;
+  color: var(--theme-btn-color) !important;
+  border-color: #fff3d1 !important;
+  box-shadow: var(--theme-glow) !important;
+}
+
+body.in-duel #hand:before {
+  background: var(--theme-panel) !important;
+  border-top: 2px solid var(--theme-border) !important;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.5);
+}
+
+body.in-duel .hc.sel {
+  filter: drop-shadow(0 0 12px var(--theme-accent)) !important;
+}
+body.in-duel .hc.ok .mini .face {
+  box-shadow: 0 0 0 0.9cqw var(--theme-accent), 0 0 3.2cqw var(--theme-border) !important;
+}
+body.in-duel .chip {
+  background: var(--theme-btn-bg) !important;
+  color: var(--theme-btn-color) !important;
+  border-color: var(--theme-accent) !important;
+  box-shadow: var(--theme-glow) !important;
+}
+/* =====================================================================
+   LAYOUT & PREVIEW FIXES (Edge / Firefox landscape & split-screen)
+   ===================================================================== */
+
+/* Keep #preview compact so card art + text never collide with #hand */
+body.in-duel #preview {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  align-items: start;
+  gap: 6px;
+}
+body.in-duel #pvCard {
+  justify-content: center;
+  width: 100%;
+  max-height: 118px;
+  overflow: hidden;
+}
+body.in-duel #pvCard > div {
+  width: clamp(56px, 7.5vw, 76px) !important;
+  max-width: 76px !important;
+  flex: 0 0 auto;
+}
+body.in-duel #pvText {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+/* Keep #zones filling #mid cleanly without a dead dark band underneath */
+body.in-duel #mid {
+  padding-bottom: 76px !important;
+  align-items: stretch;
+}
+body.in-duel #zones {
+  height: 100%;
+  grid-template-rows: 18px minmax(0, 1fr) minmax(0, 0.9fr) 32px !important;
+}
+
+/* Keep the hand strip docked cleanly at the bottom and prevent huge zoom overlap */
+body.in-duel #hand {
+  height: 126px !important;
+  z-index: 6;
+}
+body.in-duel #hand:before {
+  height: 64px !important;
+}
+body.in-duel .hc {
+  flex: 0 0 clamp(54px, 13vh, 78px) !important;
+  width: clamp(54px, 13vh, 78px) !important;
+  margin-bottom: -14px !important;
+}
+body.in-duel .hc.sel {
+  transform: translateY(-28px) scale(1.18) !important;
+  z-index: 15 !important;
+}
+body.in-duel.picking .hc.sel {
+  transform: translateY(-14px) scale(1.04) !important;
+}
+body.in-duel #actionBar {
+  z-index: 20 !important;
+}
+
+/* Narrow / split-window / small-height safety */
+@media (max-height: 520px), (max-width: 760px) {
+  body.in-duel #mid {
+    grid-template-columns: 124px minmax(0, 1fr) 68px;
+    padding-bottom: 66px !important;
+  }
+  body.in-duel #pvCard {
+    max-height: 86px;
+  }
+  body.in-duel #pvCard > div {
+    width: 48px !important;
+    max-width: 48px !important;
+  }
+  body.in-duel #hand {
+    height: 104px !important;
+  }
+  body.in-duel .hc {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    margin-bottom: -10px !important;
+  }
+  body.in-duel .hc.sel {
+    transform: translateY(-20px) scale(1.12) !important;
+  }
+}
