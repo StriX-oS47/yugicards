@@ -23,3 +23,10 @@ Thumbs.db
 
 # Locally imported card data (generated on your own PC)
 data/cards/imported_*.json
+
+# Local card data built by tools/build_packs.py (names, stats and artwork stay on your PC)
+data/cards/local_*.json
+data/cards/packs.json
+data/cards/effects.json
+server/AnimeDuel.Server/wwwroot/cardart/*
+!server/AnimeDuel.Server/wwwroot/cardart/README.txt

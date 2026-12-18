@@ -138,6 +138,27 @@ public static class Runner
             var fd = catalog.GetFusionDeck("kaiba"); Check("fusion deck has 3 fusion monsters", fd.Count == 3 && fd.All(i => catalog.Get(i).FusionMaterials is { Length: > 0 }));
             Check("random 70 cards is invalid", !catalog.IsValidDeck("random:40:20:10") && catalog.IsValidDeck("random:20:10:10"));
         }
+        { // packs.json (local, user-built): fixed card lists padded to 40, fusion list, art-free
+            var tmp = Path.Combine(Path.GetTempPath(), "ad_packs_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(tmp);
+            File.Copy(Path.Combine(dataDir, "starter_cards.json"), Path.Combine(tmp, "starter_cards.json"));
+            var cj = new List<string>();
+            for (var i = 0; i < 12; i++) cj.Add($"{{\"id\":\"t_m{i}\",\"name\":\"Test Mon {i}\",\"kind\":\"monster\",\"level\":{(i < 9 ? 4 : 6)},\"attack\":1000,\"defense\":800,\"attribute\":\"DARK\",\"monsterType\":\"Fiend\"}}");
+            cj.Add("{\"id\":\"t_s0\",\"name\":\"Test Raise\",\"kind\":\"spell\"}"); cj.Add("{\"id\":\"t_t0\",\"name\":\"Test Wall\",\"kind\":\"trap\"}");
+            cj.Add("{\"id\":\"t_f0\",\"name\":\"Test Fusion\",\"kind\":\"monster\",\"level\":7,\"attack\":2500,\"defense\":2000,\"attribute\":\"DARK\",\"monsterType\":\"Fiend\",\"fusionMaterials\":[\"@Fiend\",\"@Fiend\"]}");
+            File.WriteAllText(Path.Combine(tmp, "local_pack_cards.json"), "[" + string.Join(",", cj) + "]");
+            File.WriteAllText(Path.Combine(tmp, "local_effects.json"), "{\"Test Raise\":\"gain_lp:500\"}");
+            File.WriteAllText(Path.Combine(tmp, "packs.json"), "[{\"id\":\"kaiba\",\"name\":\"Kaiba pack\",\"blurb\":\"test\",\"main\":[" + string.Join(",", Enumerable.Range(0, 12).Select(i => $"{{\"id\":\"t_m{i}\",\"qty\":{(i == 0 ? 3 : 1)}}}")) + ",{\"id\":\"t_s0\",\"qty\":2},{\"id\":\"t_t0\"},{\"id\":\"nope\"}],\"fusion\":[\"t_f0\"]}]");
+            var pc = CardCatalog.Load(Path.Combine(tmp, "starter_cards.json"));
+            Check("pack listed in deck choices and replaces the themed deck", pc.DeckChoices().Count(d => d.Id == "kaiba") == 1 && pc.DeckChoices().First(d => d.Id == "kaiba").Name.StartsWith("Kaiba pack"));
+            Check("pack deck id is valid", pc.IsValidDeck("kaiba"));
+            var pd = pc.GetDeck("kaiba");
+            Check($"pack deck padded to 40 (got {pd.Count}), max 3 copies", pd.Count == 40 && pd.GroupBy(x => x).Max(x => x.Count()) <= 3);
+            Check("pack deck keeps its own cards and no unknown ids", pd.All(id => pc.Cards.Any(c => c.Id == id)) && pd.Count(x => x == "t_m0") == 3 && !pd.Contains("t_f0"));
+            Check("pack fusion deck comes from the pack", pc.GetFusionDeck("kaiba").SequenceEqual(new[] { "t_f0" }));
+            Check("local_effects.json applies to spells", pc.Get("t_s0").EffectId == "gain_lp:500");
+            Check("catalog without packs.json still lists themed decks", catalog.DeckChoices().Any(d => d.Id == "kaiba" && d.Name.StartsWith("Kaiba-inspired")));
+            Directory.Delete(tmp, true);
+        }
         { // effect guessing
             Check("guess draw", CardCatalog.GuessEffect(CardKind.Spell, "Draw 2 cards.") == "draw:2");
             Check("guess fusion", CardCatalog.GuessEffect(CardKind.Spell, "Fusion Summon 1 Fusion Monster from your Fusion Deck.") == "fusion");

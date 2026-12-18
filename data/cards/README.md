@@ -15,3 +15,12 @@ Give a card one with `"effectId"` in its JSON, or map it in `data/cards/effects.
 `{ "some_card_id": "draw:2", "Exact Card Name": "negate_attack" }`
 Fusion monsters add `"fusionMaterials": ["card_id", "Exact Name", "@Dragon", "@FIRE"]`.
 Cards with no matching effect load fine; the phone marks them "effect not implemented".
+
+## Character packs from your own files (v0.17)
+`tools/build_packs.py` turns your spreadsheet (`yugioh_character_packs.xlsx`), the extractor's `list_card.txt` and `card_mapping.json` into:
+- `data/cards/local_pack_cards.json` – card definitions (id = image file name, e.g. `lob002`; stats come from the spreadsheet),
+- `data/cards/packs.json` – the packs offered in the join screen (they replace the generic type-based decks with the same id; Mai stays generic because the spreadsheet has no Mai sheet),
+- `data/cards/local_effects.json` – effect ids for the few spells/traps the engine can already run.
+
+With `--art-full <folder of 200x290 BMPs>` it also copies the matching images to `server/AnimeDuel.Server/wwwroot/cardart/<id>.bmp`, which the phone already looks for. Cards without an image (the game list points them at a placeholder) still play as text cards.
+All of these files are listed in `.gitignore`: names, stats and art stay on your PC. A pack is padded to 40 cards by repeating cards (max 3 copies); fusion monsters with known materials go to the Fusion Deck. Delete `packs.json` to go back to the generic decks.

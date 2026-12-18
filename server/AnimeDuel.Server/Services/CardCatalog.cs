@@ -8,11 +8,18 @@ namespace AnimeDuel.Server.Services;
 public sealed class CardCatalog
 {
     private readonly Dictionary<string, CardDefinition> _cards;
-    private CardCatalog(IEnumerable<CardDefinition> cards)
+    private readonly Dictionary<string, Pack> _packs;
+    private CardCatalog(IEnumerable<CardDefinition> cards, IEnumerable<Pack>? packs = null)
     {
         _cards = cards.ToDictionary(c => c.Id, StringComparer.OrdinalIgnoreCase);
         if (_cards.Count == 0) throw new InvalidDataException("The card catalog is empty.");
+        _packs = (packs ?? Array.Empty<Pack>()).ToDictionary(p => p.Id, StringComparer.OrdinalIgnoreCase);
     }
+
+    // A fixed card list loaded from data/cards/packs.json (written by tools/build_packs.py). Cards are referenced by id.
+    // Main lists are padded up to DeckMin by repeating cards (max 3 copies each); fusion monsters go to the Fusion Deck.
+    public sealed record Pack(string Id, string Name, string Blurb, IReadOnlyList<(string Id, int Qty)> Main, IReadOnlyList<string> Fusion);
+    public IReadOnlyCollection<Pack> Packs => _packs.Values;
 
     public IReadOnlyCollection<CardDefinition> Cards => _cards.Values;
     // Fixed tutorial decks (20 cards, may repeat a card many times).
@@ -39,7 +46,8 @@ public sealed class CardCatalog
     public IEnumerable<(string Id, string Name, string Blurb, int Size)> DeckChoices()
     {
         foreach (var d in StarterDecks) yield return (d.Key, d.Value, "Fixed tutorial deck", 20);
-        foreach (var t in Themes) yield return (t.Key, t.Value.Name + " (40)", t.Value.Blurb, DeckMin);
+        foreach (var p in _packs.Values) yield return (p.Id, p.Name + " (40)", p.Blurb, DeckMin);
+        foreach (var t in Themes.Where(t => !_packs.ContainsKey(t.Key))) yield return (t.Key, t.Value.Name + " (40)", t.Value.Blurb, DeckMin);
         yield return ("pool", "Random pool (40)", "20 monsters / 10 spells / 10 traps picked at random", DeckMin);
         yield return ("random", "Random - you pick the numbers", "Choose how many monsters, spells and traps (40-60 total)", DeckMin);
     }
@@ -48,7 +56,7 @@ public sealed class CardCatalog
     public bool IsValidDeck(string? deckId)
     {
         if (string.IsNullOrEmpty(deckId)) return true;
-        if (StarterDecks.ContainsKey(deckId) || Themes.ContainsKey(deckId) || deckId == "pool") return true;
+        if (StarterDecks.ContainsKey(deckId) || _packs.ContainsKey(deckId) || Themes.ContainsKey(deckId) || deckId == "pool") return true;
         return TryParseRandom(deckId, out _, out _, out _);
     }
     private static bool TryParseRandom(string id, out int m, out int s, out int t)
@@ -63,6 +71,7 @@ public sealed class CardCatalog
     public IReadOnlyList<string> GetDeck(string deckId)
     {
         if (TryParseRandom(deckId, out var rm, out var rs, out var rt)) return BuildDeck(rm, rs, rt, null);
+        if (_packs.TryGetValue(deckId, out var pack)) return BuildPackDeck(pack);
         if (Themes.TryGetValue(deckId, out var theme)) return BuildDeck(theme.Monsters, theme.Spells, theme.Traps, theme);
         return deckId switch
         {
@@ -93,10 +102,33 @@ public sealed class CardCatalog
         return deck;
     }
 
+    // Pack deck: the pack's own cards first, then extra copies (low-level monsters, spells, traps, then big monsters) until 40.
+    private IReadOnlyList<string> BuildPackDeck(Pack pack)
+    {
+        var deck = new List<string>();
+        var copies = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (id, qty) in pack.Main)
+            for (var i = 0; i < Math.Min(qty, MaxCopies) && deck.Count < DeckMax; i++) { deck.Add(id); copies[id] = copies.GetValueOrDefault(id) + 1; }
+        int Rank(string id) { var c = _cards[id]; return c.Kind == CardKind.Monster ? ((c.Level ?? 0) <= 4 ? 0 : 3) : c.Kind == CardKind.Spell ? 1 : 2; }
+        var order = pack.Main.Select(m => m.Id).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(Rank).ToList();
+        for (var added = true; deck.Count < DeckMin && added;)
+        {
+            added = false;
+            foreach (var id in order)
+            {
+                if (deck.Count >= DeckMin) break;
+                if (copies.GetValueOrDefault(id) >= MaxCopies) continue;
+                deck.Add(id); copies[id] = copies.GetValueOrDefault(id) + 1; added = true;
+            }
+        }
+        return deck;
+    }
+
     // Up to 3 fusion monsters for decks that can use them (themed, pool and random decks).
     public IReadOnlyList<string> GetFusionDeck(string deckId)
     {
         if (StarterDecks.ContainsKey(deckId)) return Array.Empty<string>();
+        if (_packs.TryGetValue(deckId, out var pack)) return pack.Fusion;
         return _cards.Values.Where(c => c.Kind == CardKind.Monster && c.FusionMaterials is { Length: > 0 })
             .OrderBy(_ => Random.Shared.Next()).Take(3).Select(c => c.Id).ToList();
     }
@@ -209,6 +241,12 @@ public sealed class CardCatalog
             try { overrides = new Dictionary<string, string>(JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(effectsFile), JsonDefaults.Options) ?? new(), StringComparer.OrdinalIgnoreCase); }
             catch (JsonException) { }
         }
+        var localEffects = Path.Combine(dir, "local_effects.json");
+        if (File.Exists(localEffects))
+        {
+            try { foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(localEffects), JsonDefaults.Options) ?? new()) overrides.TryAdd(kv.Key, kv.Value); }
+            catch (JsonException) { }
+        }
         foreach (var key in cards.Keys.ToList())
         {
             var c = cards[key];
@@ -217,7 +255,34 @@ public sealed class CardCatalog
             effect ??= GuessEffect(c.Kind, c.Description);
             if (!string.Equals(effect, c.EffectId, StringComparison.Ordinal)) cards[key] = c with { EffectId = effect };
         }
-        return new CardCatalog(cards.Values);
+        return new CardCatalog(cards.Values, LoadPacks(Path.Combine(dir, "packs.json"), cards));
+    }
+
+    private sealed record PackJson(string Id, string Name, string? Blurb, List<PackEntry>? Main, List<string>? Fusion);
+    private sealed record PackEntry(string Id, int Qty = 1);
+
+    // Optional. Entries that point at unknown card ids are dropped with a console warning; a pack needs at least 10 cards left.
+    private static List<Pack> LoadPacks(string file, Dictionary<string, CardDefinition> cards)
+    {
+        var result = new List<Pack>();
+        if (!File.Exists(file)) return result;
+        List<PackJson>? raw;
+        try { raw = JsonSerializer.Deserialize<List<PackJson>>(File.ReadAllText(file), JsonDefaults.Options); }
+        catch (JsonException) { Console.WriteLine("packs.json is not valid JSON, ignoring it."); return result; }
+        foreach (var p in raw ?? new())
+        {
+            if (string.IsNullOrWhiteSpace(p.Id) || string.IsNullOrWhiteSpace(p.Name)) continue;
+            var main = new List<(string, int)>();
+            foreach (var e in p.Main ?? new())
+            {
+                if (cards.TryGetValue(e.Id ?? "", out var def) && def.FusionMaterials is null) main.Add((def.Id, Math.Clamp(e.Qty, 1, MaxCopies)));
+                else Console.WriteLine($"packs.json: pack '{p.Id}' skips unknown card '{e.Id}'.");
+            }
+            var fusion = (p.Fusion ?? new()).Where(id => cards.TryGetValue(id, out var d) && d.FusionMaterials is { Length: > 0 }).Select(id => cards[id].Id).ToList();
+            if (main.Sum(m => m.Item2) < 10) { Console.WriteLine($"packs.json: pack '{p.Id}' has too few usable cards, ignoring it."); continue; }
+            result.Add(new Pack(p.Id.ToLowerInvariant(), p.Name, p.Blurb ?? "", main, fusion));
+        }
+        return result;
     }
 
     private sealed record CardJson(string Id, string Name, string Kind, int? Level, int? Attack, int? Defense,
