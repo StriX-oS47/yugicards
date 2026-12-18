@@ -1,0 +1,81 @@
+/* Cyber Dragon (Kaiba-inspired) controller theme: neon HUD with chamfered panels over an animated three.js backdrop.
+   Everything is scoped to body[data-theme="cyber_dragon"], so the other themes are untouched. */
+body.in-duel[data-theme="cyber_dragon"]{--c:#2fd3ff;--c2:#0b84c9;--ink:#021325;--glass:#03142bcc;--chamfer:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+#cyberBg{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body.in-duel[data-theme="cyber_dragon"] #cyberBg{display:block}
+body.in-duel[data-theme="cyber_dragon"] #duelPanel{background:#020814!important;background-image:none!important;isolation:isolate}
+
+/* neon frame with corner brackets around the whole screen */
+body.in-duel[data-theme="cyber_dragon"] #duelPanel::after{content:"";position:absolute;inset:3px;z-index:30;pointer-events:none;border:2px solid #29c6ff66;border-radius:14px;
+ box-shadow:inset 0 0 38px #0a6fb5aa,0 0 14px #19b8ff55;
+ background:
+  linear-gradient(var(--c),var(--c)) 0 0/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/3px 34px no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 0/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/3px 34px no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 100%/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/3px 34px no-repeat,
+  linear-gradient(var(--c),var(--c)) 100% 100%/34px 3px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/3px 34px no-repeat}
+
+/* top bar */
+body.in-duel[data-theme="cyber_dragon"] #topbar{background:linear-gradient(180deg,#041a36ee,#020d20ee)!important;border:0!important;border-bottom:2px solid var(--c)!important;
+ box-shadow:0 4px 18px #0a8fd055!important;filter:drop-shadow(0 0 5px #19b8ff88);gap:10px;padding:2px 14px}
+body.in-duel[data-theme="cyber_dragon"] .cap{position:relative;isolation:isolate;min-width:132px;border:0!important;border-radius:0!important;background:var(--c)!important;clip-path:var(--chamfer);padding:3px 14px 3px 38px;align-items:center;box-shadow:none!important}
+body.in-duel[data-theme="cyber_dragon"] .cap::before{content:"";position:absolute;inset:2px;z-index:-1;background:linear-gradient(180deg,#06264a,#020f24);clip-path:var(--chamfer)}
+body.in-duel[data-theme="cyber_dragon"] .cap::after{content:"";position:absolute;left:11px;top:50%;width:15px;height:15px;margin-top:-9px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 8px var(--c),inset 0 0 6px var(--c)}
+body.in-duel[data-theme="cyber_dragon"] .cap small{color:#7fdcff!important;font-weight:800;letter-spacing:.14em;max-width:56px}
+body.in-duel[data-theme="cyber_dragon"] .cap b{font-size:25px;color:#fff!important;text-shadow:0 0 10px var(--c),0 0 2px #fff!important;letter-spacing:.03em}
+body.in-duel[data-theme="cyber_dragon"] .cap.active::before{background:linear-gradient(180deg,#0a4478,#04204a)}
+body.in-duel[data-theme="cyber_dragon"] #phaseStrip{gap:5px;filter:drop-shadow(0 0 4px #19b8ffaa)}
+body.in-duel[data-theme="cyber_dragon"] #phaseStrip span{position:relative;isolation:isolate;width:42px;padding:6px 0;border:0!important;border-radius:0!important;background:var(--c)!important;color:#8fe4ff!important;clip-path:var(--chamfer);font-size:11px;letter-spacing:.04em}
+body.in-duel[data-theme="cyber_dragon"] #phaseStrip span::before{content:"";position:absolute;inset:2px;z-index:-1;background:linear-gradient(180deg,#073052,#02142c);clip-path:var(--chamfer)}
+body.in-duel[data-theme="cyber_dragon"] #phaseStrip span.on{color:#021325!important;box-shadow:none!important}
+body.in-duel[data-theme="cyber_dragon"] #phaseStrip span.on::before{background:linear-gradient(180deg,#a9f0ff,#2fd3ff)}
+body.in-duel[data-theme="cyber_dragon"] #themePicker,body.in-duel[data-theme="cyber_dragon"] #btnFs{background:#031327!important;border:2px solid var(--c)!important;color:#7fe0ff!important;border-radius:6px!important}
+
+/* preview panel + zone label */
+body.in-duel[data-theme="cyber_dragon"] #preview{background:linear-gradient(180deg,#041b38cc,#020c1fcc)!important;border:2px solid var(--c)!important;border-radius:12px;box-shadow:0 0 12px #19b8ff66,inset 0 0 18px #0a7fc055!important}
+body.in-duel[data-theme="cyber_dragon"] #pvText b{color:#7fe8ff!important;text-shadow:0 0 6px #19b8ff}
+body.in-duel[data-theme="cyber_dragon"] .zlabel{color:#5fc8f0}
+body.in-duel[data-theme="cyber_dragon"] .zbtn{background:#031327;border:2px solid var(--c);color:#8fe4ff;border-radius:5px;box-shadow:0 0 6px #19b8ff66}
+body.in-duel[data-theme="cyber_dragon"] .zbtn:active{background:var(--c);color:var(--ink)}
+
+/* summoning zones: glowing double-line slots */
+body.in-duel[data-theme="cyber_dragon"] .zrow{gap:8px}
+body.in-duel[data-theme="cyber_dragon"] .cell,body.in-duel[data-theme="cyber_dragon"] .zrow.mine:not(.st) .cell,body.in-duel[data-theme="cyber_dragon"] .zrow.st .cell,body.in-duel[data-theme="cyber_dragon"] .zrow.opp .cell{
+ border:2px solid var(--c)!important;border-radius:12px;outline:1px solid #7fe8ff66;outline-offset:-6px;
+ background:radial-gradient(ellipse at 50% 40%,#0b4a7f88,#04152bdd 75%)!important;
+ box-shadow:0 0 9px #19b8ffbb,inset 0 0 16px #1ab5ff77!important}
+body.in-duel[data-theme="cyber_dragon"] .zrow.st .cell{border-color:#2aa6e8!important;box-shadow:0 0 7px #1a90d088,inset 0 0 14px #1a8fd055!important}
+body.in-duel[data-theme="cyber_dragon"] .cell.pick,body.in-duel[data-theme="cyber_dragon"] .cell.over{border-color:#b6f4ff!important;box-shadow:0 0 0 2px #7fe8ff,0 0 22px #2fd3ff,inset 0 0 22px #2fd3ffaa!important;animation:cyPulse .9s infinite alternate}
+@keyframes cyPulse{to{box-shadow:0 0 0 3px #fff,0 0 30px #2fd3ff,inset 0 0 28px #2fd3ffcc}}
+body.in-duel[data-theme="cyber_dragon"] .tile{border:1px solid #ffffff22}
+
+/* right-hand command buttons with icons */
+body.in-duel[data-theme="cyber_dragon"] #side{gap:9px;filter:drop-shadow(0 0 5px #19b8ffaa)}
+body.in-duel[data-theme="cyber_dragon"] .sbtn,body.in-duel[data-theme="cyber_dragon"] .sbtn:not(:disabled),body.in-duel[data-theme="cyber_dragon"] .sbtn.end:not(:disabled){
+ position:relative;isolation:isolate;max-height:60px;border:0!important;border-radius:0!important;background:var(--c)!important;clip-path:var(--chamfer);box-shadow:none!important;
+ color:#bff3ff!important;text-align:left;padding:0 6px 0 34px;font-size:11px;letter-spacing:.06em}
+body.in-duel[data-theme="cyber_dragon"] .sbtn::before{content:"";position:absolute;inset:2px;z-index:-1;background:linear-gradient(180deg,#073358,#02142c);clip-path:var(--chamfer)}
+body.in-duel[data-theme="cyber_dragon"] .sbtn::after{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:17px;color:#7fe8ff;text-shadow:0 0 8px var(--c)}
+body.in-duel[data-theme="cyber_dragon"] #btnBattle::after{content:"⚔"}
+body.in-duel[data-theme="cyber_dragon"] #btnMain2::after{content:"▣"}
+body.in-duel[data-theme="cyber_dragon"] #btnEnd::after{content:"»"}
+body.in-duel[data-theme="cyber_dragon"] .sbtn:disabled{opacity:.5;filter:saturate(.7)}
+body.in-duel[data-theme="cyber_dragon"] .sbtn:not(:disabled)::before{background:linear-gradient(180deg,#0b5f9a,#04305c)}
+body.in-duel[data-theme="cyber_dragon"] .sbtn:not(:disabled){color:#fff!important}
+body.in-duel[data-theme="cyber_dragon"] .sbtn.end:not(:disabled)::before{background:linear-gradient(180deg,#0f7bb8,#05467a)}
+
+/* hand dock, action chips, menus */
+body.in-duel[data-theme="cyber_dragon"] #hand:before{background:linear-gradient(180deg,#041a36,#010a18)!important;border-top:3px solid var(--c)!important;box-shadow:0 -6px 26px #19b8ff66!important}
+body.in-duel[data-theme="cyber_dragon"] .hc.sel{filter:drop-shadow(0 0 12px #2fd3ff)!important}
+body.in-duel[data-theme="cyber_dragon"] .chip{background:linear-gradient(180deg,#1ea8e6,#0a5f9c)!important;color:#fff!important;border:2px solid #a9f0ff!important;border-radius:8px}
+body.in-duel[data-theme="cyber_dragon"] .chip.ghost{background:#031327!important;color:#8fe4ff!important;border-color:var(--c)!important}
+body.in-duel[data-theme="cyber_dragon"] #dropMenu,body.in-duel[data-theme="cyber_dragon"] .ibox{background:linear-gradient(180deg,#041b38,#010a18);border:2px solid var(--c);box-shadow:0 0 22px #19b8ff88,0 0 0 100vmax #0009}
+body.in-duel[data-theme="cyber_dragon"] #banner{color:#bff6ff;text-shadow:0 0 22px #2fd3ff}
+
+/* v0.20 fixes: button label fit + themed tiles */
+body.in-duel[data-theme="cyber_dragon"] .sbtn{font-size:10px!important;letter-spacing:.04em;padding:0 4px 0 24px!important;text-align:left;line-height:1.05;overflow:hidden;white-space:normal}
+body.in-duel[data-theme="cyber_dragon"] .sbtn::after{left:6px!important;font-size:14px!important}
+body.in-duel[data-theme="cyber_dragon"] #side{min-width:0}
+body.in-duel[data-theme="cyber_dragon"] .tile{background:linear-gradient(180deg,#0e5a8c,#06243f)!important;color:#e9fbff!important;border:1px solid #6fe3ff!important;box-shadow:inset 0 0 12px #2fd3ff66,0 0 8px #2fd3ff88}
+body.in-duel[data-theme="cyber_dragon"] .tile.kind-spell{background:linear-gradient(180deg,#0f8a78,#053a3a)!important}
+body.in-duel[data-theme="cyber_dragon"] .tile.kind-trap{background:linear-gradient(180deg,#8a2a6a,#34102e)!important}
+body.in-duel[data-theme="cyber_dragon"] .tile.back{background:#031a33 url('/theme-art/cyber_dragon_back.webp') center/cover!important}
