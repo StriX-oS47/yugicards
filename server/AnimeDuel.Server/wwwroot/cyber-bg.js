@@ -7,30 +7,34 @@ let state = null; // { renderer, scene, camera, mat, points, raf, canvas }
 
 const frag = `
 precision highp float;
-uniform float t; uniform vec2 res;
+uniform float t; uniform vec2 res; uniform float cx;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float line(float d, float w){ return smoothstep(w, 0.0, abs(d)); }
 void main(){
   vec2 uv = gl_FragCoord.xy / res; float asp = res.x / res.y;
-  vec2 p = vec2((uv.x - .5) * asp, uv.y - .5);
-  vec3 col = mix(vec3(.005,.02,.06), vec3(.015,.12,.24), smoothstep(1.1, 0., length(p)));
-  // hex-ish panel grid
+  vec2 p = vec2((uv.x - cx) * asp, uv.y - .5);
+  vec3 col = mix(vec3(.005,.02,.06), vec3(.01,.07,.15), smoothstep(1.1, 0., length(p)));
+  // faint hex panel grid
   vec2 g = p * 9.0; vec2 r = vec2(1., 1.7320508); vec2 hh = r * .5;
   vec2 a = mod(g, r) - hh, b = mod(g - hh, r) - hh;
   vec2 gv = dot(a,a) < dot(b,b) ? a : b;
   float hex = max(dot(abs(gv), normalize(vec2(1., 1.7320508))), abs(gv.x));
-  col += vec3(.04,.22,.4) * smoothstep(.46, .5, hex) * 1.0;
+  col += vec3(.02,.12,.24) * smoothstep(.46, .5, hex) * .6;
   // orthogonal circuit traces with travelling pulses
   vec2 cell = floor(p * 14.0 + 40.0); vec2 f = fract(p * 14.0 + 40.0);
   float rnd = h(cell);
   float horiz = step(.5, rnd);
-  float trace = horiz > .5 ? line(f.y - .5, .035) : line(f.x - .5, .035);
-  trace *= step(.55, h(cell + 7.3));
+  float trace = horiz > .5 ? line(f.y - .5, .03) : line(f.x - .5, .03);
+  trace *= step(.6, h(cell + 7.3));
   float pulse = smoothstep(.0, .12, fract(t * .18 + h(cell + 2.1) * 4.0)) * smoothstep(.45, .12, fract(t * .18 + h(cell + 2.1) * 4.0));
-  col += vec3(.1,.55,1.) * trace * (.4 + 1.1 * pulse);
-  // centre cross-hair lines fading outward
-  col += vec3(.1,.6,1.) * line(p.x, .004) * smoothstep(.45, 0., abs(p.y)) * .55;
-  col += vec3(.1,.6,1.) * line(p.y, .004) * smoothstep(.9, 0., abs(p.x)) * .45;
+  col += vec3(.1,.55,1.) * trace * (.25 + 1.1 * pulse);
+  // bright vertical centre beam with halo, horizontal hairline, and a targeting ring
+  float beam = line(p.x, .0035) + .35 * smoothstep(.07, 0., abs(p.x));
+  col += vec3(.15,.7,1.) * beam * smoothstep(.62, .1, abs(p.y)) * .9;
+  col += vec3(.1,.6,1.) * line(p.y, .0035) * smoothstep(.9, 0., abs(p.x)) * .5;
+  float rr = length(p);
+  col += vec3(.15,.7,1.) * (line(rr - .09, .004) + line(rr - .14, .003) * .6) * .7;
+  float ang = atan(p.y, p.x); col += vec3(.2,.8,1.) * line(rr - .115, .02) * step(.8, fract(ang * 3.0 + t * .15)) * .5;
   // slow scan sweep
   float sweep = smoothstep(.06, 0., abs(uv.y - fract(t * .07))) * .12;
   col += vec3(.1,.5,1.) * sweep;
@@ -52,7 +56,7 @@ function start() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const mat = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 }, res: { value: new THREE.Vector2(1, 1) } }, fragmentShader: frag, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', depthTest: false });
+  const mat = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 }, res: { value: new THREE.Vector2(1, 1) }, cx: { value: .5 } }, fragmentShader: frag, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', depthTest: false });
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   // drifting light motes
   const N = 70, pos = new Float32Array(N * 3), seed = new Float32Array(N);
@@ -80,6 +84,7 @@ function loop(now) {
   state.last = now;
   const t = now / 1000;
   state.mat.uniforms.t.value = t;
+  if ((state.n = (state.n || 0) + 1) % 20 === 1) { const z = document.getElementById('zones'), c = state.canvas.getBoundingClientRect(); if (z && c.width) { const r = z.getBoundingClientRect(); if (r.width) state.mat.uniforms.cx.value = (r.left + r.width / 2 - c.left) / c.width; } }
   const { pos, seed } = state;
   for (let i = 0; i < seed.length; i++) {
     pos[i * 3 + 1] += 0.0012 + seed[i] * 0.002;
