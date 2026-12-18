@@ -111,3 +111,11 @@ body.in-duel[data-theme="cyber_dragon"] .cap{animation:cyBreath 3.6s ease-in-out
 body.in-duel[data-theme="cyber_dragon"] #hand:before{animation:cyBreath 4s ease-in-out infinite}
 body.in-duel[data-theme="cyber_dragon"] .chip{animation:cyGlow 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){body.in-duel[data-theme="cyber_dragon"] *,body.in-duel[data-theme="cyber_dragon"] *::before,body.in-duel[data-theme="cyber_dragon"] *::after{animation:none!important}}
+
+/* v0.23: no hard band across the lower screen; board runs down into the dock */
+body.in-duel[data-theme="cyber_dragon"] #hand{background:none!important;border:0!important;box-shadow:none!important;outline:0!important}
+body.in-duel[data-theme="cyber_dragon"] #mid{padding-bottom:58px!important}
+body.in-duel[data-theme="cyber_dragon"] #zones{grid-template-rows:20px minmax(0,1fr) minmax(0,1fr)!important;height:100%}
+body.in-duel[data-theme="cyber_dragon"] #actionBar{position:absolute!important;left:170px;right:104px;bottom:78px;display:flex;justify-content:center;z-index:35!important;pointer-events:none;height:auto}
+body.in-duel[data-theme="cyber_dragon"] #hint{display:block;padding:3px 12px;border:1px solid #3cc8ff88;border-radius:3px;background:#021428cc;color:#bff3ff;font-size:11px;letter-spacing:.06em;text-align:center;box-shadow:0 0 10px #3cc8ff66}
+body.in-duel[data-theme="cyber_dragon"] #preview{margin-bottom:0}
