@@ -26,7 +26,7 @@ void main(){
   float horiz = step(.5, rnd);
   float trace = horiz > .5 ? line(f.y - .5, .03) : line(f.x - .5, .03);
   trace *= step(.6, h(cell + 7.3));
-  float pulse = smoothstep(.0, .12, fract(t * .18 + h(cell + 2.1) * 4.0)) * smoothstep(.45, .12, fract(t * .18 + h(cell + 2.1) * 4.0));
+  float pulse = smoothstep(.0, .12, fract(t * .35 + h(cell + 2.1) * 4.0)) * smoothstep(.45, .12, fract(t * .35 + h(cell + 2.1) * 4.0));
   col += vec3(.1,.55,1.) * trace * (.25 + 1.1 * pulse);
   // bright vertical centre beam with halo, horizontal hairline, and a targeting ring
   float beam = line(p.x, .0035) + .35 * smoothstep(.07, 0., abs(p.x));
@@ -34,9 +34,16 @@ void main(){
   col += vec3(.1,.6,1.) * line(p.y, .0035) * smoothstep(.9, 0., abs(p.x)) * .5;
   float rr = length(p);
   col += vec3(.15,.7,1.) * (line(rr - .09, .004) + line(rr - .14, .003) * .6) * .7;
-  float ang = atan(p.y, p.x); col += vec3(.2,.8,1.) * line(rr - .115, .02) * step(.8, fract(ang * 3.0 + t * .15)) * .5;
+  float ang = atan(p.y, p.x); col += vec3(.2,.8,1.) * line(rr - .115, .02) * step(.8, fract(ang * 3.0 + t * .5)) * .5;
+  // energy waves expanding from the centre ring, and pulses running up and down the beam
+  float wv = fract(t * .22); float wr = wv * .9;
+  col += vec3(.1,.6,1.) * line(rr - wr, .006 + wv * .01) * (1. - wv) * .9;
+  float wv2 = fract(t * .22 + .5); col += vec3(.1,.6,1.) * line(rr - wv2 * .9, .005) * (1. - wv2) * .6;
+  float bp = fract(t * .3); float bp2 = fract(-t * .24 + .4);
+  col += vec3(.5,.9,1.) * smoothstep(.07, 0., abs(p.y - (bp - .5) * 1.1)) * line(p.x, .006) * 1.4;
+  col += vec3(.5,.9,1.) * smoothstep(.07, 0., abs(p.y - (bp2 - .5) * 1.1)) * line(p.x, .006) * 1.1;
   // slow scan sweep
-  float sweep = smoothstep(.06, 0., abs(uv.y - fract(t * .07))) * .12;
+  float sweep = smoothstep(.08, 0., abs(uv.y - fract(t * .1))) * .16;
   col += vec3(.1,.5,1.) * sweep;
   // glowing rim
   float rim = smoothstep(.0, .12, min(min(uv.x, 1.-uv.x), min(uv.y, 1.-uv.y)));
@@ -59,7 +66,7 @@ function start() {
   const mat = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 }, res: { value: new THREE.Vector2(1, 1) }, cx: { value: .5 } }, fragmentShader: frag, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', depthTest: false });
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   // drifting light motes
-  const N = 70, pos = new Float32Array(N * 3), seed = new Float32Array(N);
+  const N = 110, pos = new Float32Array(N * 3), seed = new Float32Array(N);
   for (let i = 0; i < N; i++) { pos[i * 3] = Math.random() * 2 - 1; pos[i * 3 + 1] = Math.random() * 2 - 1; seed[i] = Math.random(); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const points = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x6fe6ff, size: 3, sizeAttenuation: false, transparent: true, opacity: .8, depthTest: false, blending: THREE.AdditiveBlending }));
@@ -108,3 +115,20 @@ function sync() { document.body.dataset.theme === THEME ? start() : stop(); }
 new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 addEventListener('resize', resize);
 sync();
+
+// Float the action chips (SUMMON / SET ...) above the selected hand card instead of leaving them in a fixed bar.
+function placeChips() {
+  if (document.body.dataset.theme !== THEME) return;
+  const el = document.getElementById('actions'); if (!el) return;
+  const w = el.offsetWidth, h = el.offsetHeight, sel = document.querySelector('#handCards .hc.sel');
+  let left, top;
+  if (sel) { const r = sel.getBoundingClientRect(); left = r.left + r.width / 2 - w / 2; top = r.top - h - 8; }
+  else { left = (innerWidth - w) / 2; top = innerHeight - h - 64; }
+  left = Math.max(10, Math.min(innerWidth - w - 10, left));
+  el.style.left = left + 'px'; el.style.top = Math.max(40, top) + 'px';
+}
+let chipTimer = 0;
+function schedulePlace() { placeChips(); clearTimeout(chipTimer); chipTimer = setTimeout(placeChips, 220); }
+const actionsEl = () => document.getElementById('actions');
+new MutationObserver(schedulePlace).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+addEventListener('resize', schedulePlace);

@@ -40,7 +40,7 @@ body.in-duel[data-theme="cyber_dragon"] .zbtn:active{background:var(--c);color:v
 /* summoning zones: tall portrait slots with bright corner brackets, like the reference */
 body.in-duel[data-theme="cyber_dragon"] #zones{gap:10px!important;grid-template-rows:20px minmax(0,1fr) minmax(0,1fr) 32px!important}
 body.in-duel[data-theme="cyber_dragon"] #zones{gap:12px!important}
-body.in-duel[data-theme="cyber_dragon"] .zrow{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;filter:drop-shadow(0 0 5px #28b4ff)}
+body.in-duel[data-theme="cyber_dragon"] .zrow{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;animation:cyBreath 3.2s ease-in-out infinite}
 body.in-duel[data-theme="cyber_dragon"] .cell,body.in-duel[data-theme="cyber_dragon"] .zrow.mine:not(.st) .cell,body.in-duel[data-theme="cyber_dragon"] .zrow.st .cell,body.in-duel[data-theme="cyber_dragon"] .zrow.opp .cell{
  height:100%;aspect-ratio:.74;width:auto;justify-self:center;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);border:0!important;border-radius:0!important;outline:0!important;
  background:
@@ -52,7 +52,18 @@ body.in-duel[data-theme="cyber_dragon"] .cell,body.in-duel[data-theme="cyber_dra
   linear-gradient(#2fa6e233 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,#2fa6e233 1px,transparent 1px) 0 0/25% 100%,
   radial-gradient(ellipse at 50% 45%,#0c4a7acc,#041a33cc 80%)!important;
  background-clip:border-box!important;box-shadow:inset 0 0 0 1px #3cc8ff55,inset 0 0 22px #1ab5ff66!important}
-body.in-duel[data-theme="cyber_dragon"] .cell::before{display:none}
+body.in-duel[data-theme="cyber_dragon"] .cell{outline:1px solid #3cc8ff44!important;outline-offset:-7px}
+body.in-duel[data-theme="cyber_dragon"] .cell::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;pointer-events:none;z-index:0;background:linear-gradient(180deg,transparent,#5fe0ff55,transparent);transform:translateY(-110%);animation:cyScan 3.6s linear infinite}
+body.in-duel[data-theme="cyber_dragon"] .cell .tile{position:relative;z-index:1}
+body.in-duel[data-theme="cyber_dragon"] .zrow .cell:nth-child(2)::before{animation-delay:.5s}body.in-duel[data-theme="cyber_dragon"] .zrow .cell:nth-child(3)::before{animation-delay:1s}body.in-duel[data-theme="cyber_dragon"] .zrow .cell:nth-child(4)::before{animation-delay:1.5s}body.in-duel[data-theme="cyber_dragon"] .zrow .cell:nth-child(5)::before{animation-delay:2s}
+body.in-duel[data-theme="cyber_dragon"] .zrow.st .cell::before{animation-direction:reverse}
+@keyframes cyScan{0%{transform:translateY(-110%)}100%{transform:translateY(310%)}}
+@keyframes cyBreath{0%,100%{filter:drop-shadow(0 0 4px #28b4ff)}50%{filter:drop-shadow(0 0 11px #5fe0ff)}}
+@keyframes cyRun{from{background-position:-40% 0,0 0}to{background-position:140% 0,0 0}}
+@keyframes cyGlow{0%,100%{box-shadow:inset 0 0 0 3px #03162c,inset 0 0 0 4px #3cc8ff77,0 0 8px #3cc8ff88}50%{box-shadow:inset 0 0 0 3px #03162c,inset 0 0 0 4px #8fe8ffcc,0 0 18px #3cc8ffcc}}
+@keyframes cyShine{0%{background-position:-120% 0}60%,100%{background-position:220% 0}}
+@keyframes cyFrame{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes cyOn{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 body.in-duel[data-theme="cyber_dragon"] .zrow.st .cell{filter:saturate(.85)}
 body.in-duel[data-theme="cyber_dragon"] .cell.pick,body.in-duel[data-theme="cyber_dragon"] .cell.over{box-shadow:inset 0 0 0 2px #fff,inset 0 0 26px #5fe0ffcc!important;animation:cyPulse .9s infinite alternate}
 @keyframes cyPulse{to{filter:brightness(1.6)}}
@@ -81,9 +92,22 @@ body.in-duel[data-theme="cyber_dragon"] #hand:before,body.in-duel[data-theme="cy
 body.in-duel[data-theme="cyber_dragon"] #hand:before{height:70px!important;background:var(--c)!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 -3px 12px #3cc8ff)}
 body.in-duel[data-theme="cyber_dragon"] #hand:after{height:67px;left:3px;right:3px;background:linear-gradient(180deg,#05284a,#010a18)}
 body.in-duel[data-theme="cyber_dragon"] .hc.sel{z-index:25!important;filter:drop-shadow(0 0 12px #3cc8ff)!important}
-body.in-duel[data-theme="cyber_dragon"] #actionBar{z-index:30!important}
+body.in-duel[data-theme="cyber_dragon"] #actionBar{position:static!important;z-index:auto!important;min-height:0}
+body.in-duel[data-theme="cyber_dragon"] #actions{position:fixed;z-index:40;display:flex;gap:8px;pointer-events:auto;filter:drop-shadow(0 0 8px #3cc8ff)}
+body.in-duel[data-theme="cyber_dragon"] #actions:empty{display:none}
 body.in-duel[data-theme="cyber_dragon"] #hint:empty{display:none}
 body.in-duel[data-theme="cyber_dragon"] .chip{background:linear-gradient(180deg,#1ea8e6,#0a5f9c)!important;color:#fff!important;border:2px solid #a9f0ff!important;border-radius:8px}
 body.in-duel[data-theme="cyber_dragon"] .chip.ghost{background:#031327!important;color:#8fe4ff!important;border-color:var(--c)!important}
 body.in-duel[data-theme="cyber_dragon"] #dropMenu,body.in-duel[data-theme="cyber_dragon"] .ibox{background:linear-gradient(180deg,#041b38,#010a18);border:2px solid var(--c);box-shadow:0 0 22px #19b8ff88,0 0 0 100vmax #0009}
 body.in-duel[data-theme="cyber_dragon"] #banner{color:#bff6ff;text-shadow:0 0 22px #2fd3ff}
+
+/* motion */
+body.in-duel[data-theme="cyber_dragon"] #topbar::after{background:linear-gradient(90deg,transparent,#e8fbff 0,transparent 20%) -40% 0/60% 100% no-repeat,linear-gradient(90deg,transparent,var(--c) 12%,var(--c) 88%,transparent);animation:cyRun 3.4s linear infinite}
+body.in-duel[data-theme="cyber_dragon"] #phaseStrip span.on{animation:cyOn 1.6s ease-in-out infinite}
+body.in-duel[data-theme="cyber_dragon"] #duelPanel::after{animation:cyFrame 3s ease-in-out infinite}
+body.in-duel[data-theme="cyber_dragon"] .sbtn:not(:disabled){animation:cyGlow 2.2s ease-in-out infinite}
+body.in-duel[data-theme="cyber_dragon"] .sbtn:not(:disabled)::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff44 50%,transparent 65%) -120% 0/60% 100% no-repeat;animation:cyShine 3.4s ease-in-out infinite}
+body.in-duel[data-theme="cyber_dragon"] .cap{animation:cyBreath 3.6s ease-in-out infinite}
+body.in-duel[data-theme="cyber_dragon"] #hand:before{animation:cyBreath 4s ease-in-out infinite}
+body.in-duel[data-theme="cyber_dragon"] .chip{animation:cyGlow 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body.in-duel[data-theme="cyber_dragon"] *,body.in-duel[data-theme="cyber_dragon"] *::before,body.in-duel[data-theme="cyber_dragon"] *::after{animation:none!important}}
