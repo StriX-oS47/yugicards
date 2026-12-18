@@ -13,13 +13,13 @@ float line(float d, float w){ return smoothstep(w, 0.0, abs(d)); }
 void main(){
   vec2 uv = gl_FragCoord.xy / res; float asp = res.x / res.y;
   vec2 p = vec2((uv.x - .5) * asp, uv.y - .5);
-  vec3 col = mix(vec3(.005,.02,.06), vec3(.01,.07,.15), smoothstep(1.0, 0., length(p)));
+  vec3 col = mix(vec3(.005,.02,.06), vec3(.015,.12,.24), smoothstep(1.1, 0., length(p)));
   // hex-ish panel grid
   vec2 g = p * 9.0; vec2 r = vec2(1., 1.7320508); vec2 hh = r * .5;
   vec2 a = mod(g, r) - hh, b = mod(g - hh, r) - hh;
   vec2 gv = dot(a,a) < dot(b,b) ? a : b;
   float hex = max(dot(abs(gv), normalize(vec2(1., 1.7320508))), abs(gv.x));
-  col += vec3(.04,.22,.4) * smoothstep(.47, .5, hex) * .55;
+  col += vec3(.04,.22,.4) * smoothstep(.46, .5, hex) * 1.0;
   // orthogonal circuit traces with travelling pulses
   vec2 cell = floor(p * 14.0 + 40.0); vec2 f = fract(p * 14.0 + 40.0);
   float rnd = h(cell);
@@ -27,7 +27,7 @@ void main(){
   float trace = horiz > .5 ? line(f.y - .5, .035) : line(f.x - .5, .035);
   trace *= step(.55, h(cell + 7.3));
   float pulse = smoothstep(.0, .12, fract(t * .18 + h(cell + 2.1) * 4.0)) * smoothstep(.45, .12, fract(t * .18 + h(cell + 2.1) * 4.0));
-  col += vec3(.1,.55,1.) * trace * (.18 + .9 * pulse);
+  col += vec3(.1,.55,1.) * trace * (.4 + 1.1 * pulse);
   // centre cross-hair lines fading outward
   col += vec3(.1,.6,1.) * line(p.x, .004) * smoothstep(.45, 0., abs(p.y)) * .55;
   col += vec3(.1,.6,1.) * line(p.y, .004) * smoothstep(.9, 0., abs(p.x)) * .45;

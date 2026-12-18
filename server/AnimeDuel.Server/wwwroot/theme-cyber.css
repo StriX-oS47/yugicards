@@ -79,3 +79,24 @@ body.in-duel[data-theme="cyber_dragon"] .tile{background:linear-gradient(180deg,
 body.in-duel[data-theme="cyber_dragon"] .tile.kind-spell{background:linear-gradient(180deg,#0f8a78,#053a3a)!important}
 body.in-duel[data-theme="cyber_dragon"] .tile.kind-trap{background:linear-gradient(180deg,#8a2a6a,#34102e)!important}
 body.in-duel[data-theme="cyber_dragon"] .tile.back{background:#031a33 url('/theme-art/cyber_dragon_back.webp') center/cover!important}
+
+/* v0.21: selected card must float above every panel; closer match to the reference HUD */
+body.in-duel[data-theme="cyber_dragon"] #hand{z-index:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;transform:none!important}
+body.in-duel[data-theme="cyber_dragon"] #handCards{z-index:auto!important}
+body.in-duel[data-theme="cyber_dragon"] .hc.sel{z-index:25!important}
+body.in-duel[data-theme="cyber_dragon"] #actionBar{z-index:10!important}
+body.in-duel[data-theme="cyber_dragon"] #hint:empty{display:none}
+/* angular bottom dock like the reference */
+body.in-duel[data-theme="cyber_dragon"] #hand:before{clip-path:polygon(0 38%,5% 0,95% 0,100% 38%,100% 100%,0 100%)!important;border-top:0!important;
+ background:linear-gradient(180deg,#0a6aa8 0,#06335e 4px,#031a36 5px,#010a18)!important;box-shadow:none!important;filter:drop-shadow(0 -4px 14px #19b8ff)}
+/* stronger glowing slots with a corner tick */
+body.in-duel[data-theme="cyber_dragon"] .cell{border-radius:14px!important;outline:1px solid #9aeeff88!important;
+ box-shadow:0 0 14px #19c5ff,0 0 3px #aff,inset 0 0 22px #1ab5ffaa!important}
+body.in-duel[data-theme="cyber_dragon"] .cell::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(var(--c),var(--c)) 50% 4px/22px 2px no-repeat,linear-gradient(var(--c),var(--c)) 50% calc(100% - 4px)/22px 2px no-repeat;opacity:.8}
+/* LP capsule label */
+body.in-duel[data-theme="cyber_dragon"] .cap small{font-size:10px!important}
+body.in-duel[data-theme="cyber_dragon"] .sbtn::after{font-size:18px!important}
+body.in-duel[data-theme="cyber_dragon"] #mid{grid-template-columns:150px minmax(0,1fr) 88px!important;padding-right:12px!important}
+body.in-duel[data-theme="cyber_dragon"] .sbtn{font-size:9.5px!important;padding:0 2px 0 22px!important}
+body.in-duel[data-theme="cyber_dragon"] #actionBar{z-index:30!important}

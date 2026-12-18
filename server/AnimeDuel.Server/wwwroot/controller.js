@@ -158,7 +158,7 @@ function renderActions(){const box=$('actions'),hint=$('hint');box.innerHTML='';
   else if(sel.kind==='mon'){const m=fieldMon(sel.id);if(m){if(main){box.append(String(m.position).includes('FaceDown')?chip('FLIP SUMMON','flip_summon'):chip('CHANGE POSITION','change_position'))}
     if(currentPublic.phase==='BattleStep'&&m.position==='FaceUpAttack'&&!m.hasAttacked)box.append(chip('ATTACK','attack'));hint.textContent=box.children.length?'':'No action available for this monster now.'}}
   else if(sel.kind==='st'){const t=fieldSt(sel.id);if(t&&main&&t.kind==='Spell'&&t.setOnTurn!==currentPublic.turnNumber)box.append(chip('ACTIVATE','activate_field'));hint.textContent=box.children.length?'':'Nothing to do with this card yet.'}
- }else hint.textContent=main?'Tap a card in your hand to play it.':(currentPublic.phase==='Main1'?'':'');
+ }else hint.textContent='';
 }
 function onChip(act){
  if(act==='cancel')return cancel();
