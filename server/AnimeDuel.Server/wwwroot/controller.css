@@ -176,23 +176,8 @@ body.dragging #hand .hc.sel{transform:none}
 
 /* v0.17 theme packs: player arena and card backs follow the selected character-inspired theme. */
 #themePicker{max-width:112px;min-width:82px;height:26px;padding:2px 5px;border:1px solid #6d8fb5;border-radius:7px;background:#10213c;color:#eaf4ff;font:800 9px "Segoe UI",sans-serif;letter-spacing:.04em}
-body[data-theme="pharaoh"] #duelPanel{background:linear-gradient(180deg,#20142b99,#090b1be8),url('/theme-art/pharaoh_arena.webp') center/cover fixed}
-body[data-theme="cyber_dragon"] #duelPanel{background:linear-gradient(180deg,#061a2b99,#04101de8),url('/theme-art/cyber_dragon_arena.webp') center/cover fixed}
-body[data-theme="red_eyes"] #duelPanel{background:linear-gradient(180deg,#2c080899,#160609e8),url('/theme-art/red_eyes_arena.webp') center/cover fixed}
-body[data-theme="toon_world"] #duelPanel{background:linear-gradient(180deg,#38245b66,#17102de0),url('/theme-art/toon_world_arena.webp') center/cover fixed}
-body[data-theme="stardust"] #duelPanel{background:linear-gradient(180deg,#07152f88,#050a20e8),url('/theme-art/stardust_arena.webp') center/cover fixed}
-body[data-theme="pharaoh"] .mini.back,body[data-theme="pharaoh"] .tile.back{background-image:url('/theme-art/pharaoh_back.webp')}
-body[data-theme="cyber_dragon"] .mini.back,body[data-theme="cyber_dragon"] .tile.back{background-image:url('/theme-art/cyber_dragon_back.webp')}
-body[data-theme="red_eyes"] .mini.back,body[data-theme="red_eyes"] .tile.back{background-image:url('/theme-art/red_eyes_back.webp')}
-body[data-theme="toon_world"] .mini.back,body[data-theme="toon_world"] .tile.back{background-image:url('/theme-art/toon_world_back.webp')}
-body[data-theme="stardust"] .mini.back,body[data-theme="stardust"] .tile.back{background-image:url('/theme-art/stardust_back.webp')}
 .mini.back,.tile.back{background-size:cover;background-position:center;border-color:#e4d39b}
 .mini.back:after{content:none}
-body[data-theme="pharaoh"] #topbar{border-color:#d6aa54}body[data-theme="pharaoh"] .cell{border-color:#d5ae67}
-body[data-theme="cyber_dragon"] #topbar{border-color:#43d9ff}body[data-theme="cyber_dragon"] .cell{border-color:#4bcaf5}
-body[data-theme="red_eyes"] #topbar{border-color:#fa684d}body[data-theme="red_eyes"] .cell{border-color:#cf6554}
-body[data-theme="toon_world"] #topbar{border-color:#f0c77d}body[data-theme="toon_world"] .cell{border-color:#f4d18c}
-body[data-theme="stardust"] #topbar{border-color:#82bfff}body[data-theme="stardust"] .cell{border-color:#78aefa}
 
 
 /* v0.18: controller-only visual themes. The Godot host deliberately keeps

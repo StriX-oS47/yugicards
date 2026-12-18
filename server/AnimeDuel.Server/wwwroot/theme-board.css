@@ -1,0 +1,71 @@
+/* Board skin for the phone controller (design from the "Atem Duel Board" mock).
+   Colours come from CSS variables that board-fx.js sets per theme. Layout and ids are unchanged. */
+body.in-duel{background:var(--t-bg0,#06060c)}
+body.in-duel #duelPanel{grid-template-rows:46px minmax(0,1fr);font-family:var(--t-serif,Georgia,serif);color:#f3e7cf;
+ background:repeating-linear-gradient(45deg,#ffffff05 0 1px,transparent 1px 38px),repeating-linear-gradient(-45deg,rgb(var(--t-v) / .04) 0 1px,transparent 1px 38px),
+ radial-gradient(ellipse at 50% 0,rgb(var(--t-v) / .3),transparent 62%),linear-gradient(170deg,var(--t-b1,#171027),var(--t-b2,#0a0b19))!important}
+#envfx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#burstfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:45;pointer-events:none}
+body.in-duel #duelPanel:before{content:"";position:absolute;inset:3px;z-index:1;pointer-events:none;border:2px solid rgb(var(--t-g));border-radius:14px;box-shadow:inset 0 0 24px rgb(var(--t-v) / .35),0 0 14px rgb(var(--t-v) / .3)}
+.fl{position:absolute;z-index:2;width:34px;height:34px;pointer-events:none;color:rgb(var(--t-g2));display:none}
+body.in-duel .fl{display:block}.fl svg{width:100%;height:100%}
+.fl.tl{top:5px;left:5px}.fl.tr{top:5px;right:5px;transform:scaleX(-1)}.fl.bl{bottom:5px;left:5px;transform:scaleY(-1)}.fl.br{bottom:5px;right:5px;transform:scale(-1,-1)}
+#duelPanel.shake{animation:bdShake .45s}#duelPanel.big.shake{animation-duration:.7s}
+@keyframes bdShake{0%,100%{transform:none}15%{transform:translate(-5px,2px)}35%{transform:translate(5px,-3px)}55%{transform:translate(-3px,3px)}75%{transform:translate(3px,-2px)}}
+/* top bar: plates + hex phase buttons */
+body.in-duel #topbar{background:none;border:0;padding:4px 14px 0;gap:10px;position:relative;z-index:3}
+body.in-duel .cap{position:relative;overflow:hidden;min-width:158px;padding:3px 16px 8px 6px;gap:7px;align-items:center;border:1px solid rgb(var(--t-g));border-radius:14px 26px 14px 26px;background:linear-gradient(180deg,var(--t-p1),var(--t-p2));box-shadow:inset 0 1px 0 #ffffff22,0 3px 10px #000a}
+body.in-duel .cap.opp{flex-direction:row-reverse;border-radius:26px 14px 26px 14px;padding:3px 6px 8px 16px;margin-left:auto}
+body.in-duel .cap.active{border-color:rgb(var(--t-g2));box-shadow:0 0 14px rgb(var(--t-v) / .8),inset 0 1px 0 #ffffff33}
+body.in-duel .cap .av{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid rgb(var(--t-g));padding:3px;background:radial-gradient(circle at 35% 30%,rgb(var(--t-v)),var(--t-p2));box-shadow:0 0 10px rgb(var(--t-v) / .6)}
+body.in-duel .cap small{max-width:90px;font:700 9px var(--t-serif);letter-spacing:.16em;color:rgb(var(--t-v2))}
+body.in-duel .cap b{margin:0 0 0 auto;font:700 20px ui-monospace,Consolas,monospace;color:rgb(var(--t-g2));text-shadow:0 0 8px rgb(var(--t-v) / .6)}
+body.in-duel .cap.opp b{margin:0 auto 0 0}
+.cap .bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--t-p3)}
+.cap .bar i{display:block;height:100%;width:calc(var(--pct,100) * 1%);background:linear-gradient(90deg,rgb(var(--t-v)),rgb(var(--t-g2)));transition:width .9s ease-out}
+.cap.hurt{animation:bdHurt .6s}@keyframes bdHurt{0%,100%{filter:none}30%{filter:brightness(2) saturate(2) hue-rotate(-20deg);transform:translateX(-3px)}60%{transform:translateX(3px)}}
+body.in-duel #phaseStrip{gap:7px}
+body.in-duel #phaseStrip span{position:relative;isolation:isolate;width:auto;min-width:40px;padding:8px 9px;border:0;border-radius:0;background:rgb(var(--t-g) / .9);color:rgb(var(--t-v2));font:700 10.5px/1 var(--t-serif);letter-spacing:.08em;box-shadow:none;clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);transition:transform .25s}
+body.in-duel #phaseStrip span:before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);background:linear-gradient(180deg,var(--t-p1),var(--t-p3))}
+body.in-duel #phaseStrip span.done{color:rgb(var(--t-g));background:linear-gradient(180deg,rgb(var(--t-g2)),rgb(var(--t-l)))}
+body.in-duel #phaseStrip span.on{color:#fff;text-shadow:0 0 8px #fff9;transform:scale(1.14);background:linear-gradient(180deg,#fff0c2,rgb(var(--t-g)) 50%,rgb(var(--t-l)))}
+body.in-duel #phaseStrip span.on:before{background:linear-gradient(180deg,rgb(var(--t-v)),var(--t-p2))}
+body.in-duel #themePicker{max-width:104px;border:1px solid rgb(var(--t-g) / .6);border-radius:8px;background:var(--t-p3);color:rgb(var(--t-g2));font:700 9px var(--t-serif);padding:3px}
+body.in-duel #btnFs{border-color:rgb(var(--t-g) / .6);color:rgb(var(--t-g2));background:var(--t-p3)}
+/* preview + field */
+body.in-duel #preview{background:var(--t-p3);border:1px solid rgb(var(--t-l));box-shadow:inset 0 0 18px rgb(var(--t-v) / .15),0 4px 12px #0008}
+body.in-duel #pvText b{color:rgb(var(--t-g2));font-family:var(--t-serif)}body.in-duel #pvText .meta{color:rgb(var(--t-v2))}body.in-duel #pvText p{color:#e8dcc4}
+body.in-duel #zones{position:relative}
+body.in-duel #zones:before{content:"";position:absolute;inset:6% 12%;opacity:.13;pointer-events:none;background:var(--t-wm) center/auto 100% no-repeat}
+body.in-duel #zones .zrow .cell{border:1px dashed rgb(var(--t-l2) / .75);border-radius:6px;background:rgb(var(--t-p3r) / .7);box-shadow:inset 0 2px 8px #000}
+body.in-duel #zones .zrow.st .cell{border-color:#3aa0ad99;background:#07191fcc}
+body.in-duel #zones .zrow .cell:empty:after{content:"◇";color:rgb(var(--t-g) / .28);font-size:clamp(14px,4vh,26px)}
+body.in-duel #zones .cell.pick{border:1px solid rgb(var(--t-g2));box-shadow:0 0 0 2px rgb(var(--t-g2)),0 0 16px rgb(var(--t-g2));animation:bdPulse .9s infinite alternate}
+@keyframes bdPulse{to{box-shadow:0 0 0 3px #fff,0 0 22px rgb(var(--t-g2))}}
+body.in-duel #zones .cell.sel{border-color:rgb(var(--t-g2));box-shadow:0 0 0 2px rgb(var(--t-g2)),0 0 18px rgb(var(--t-v))}
+body.in-duel #zones .cell.over{box-shadow:0 0 0 2px rgb(var(--t-g2)),0 0 18px rgb(var(--t-g2))}
+body.in-duel .zlabel{color:rgb(var(--t-v2));font-family:var(--t-serif)}
+body.in-duel .zbtn,body.in-duel .itab{border:1px solid rgb(var(--t-g) / .6);background:var(--t-p3);color:rgb(var(--t-g2));font-family:var(--t-serif)}
+body.in-duel .zbtn:active,body.in-duel .itab.on{background:rgb(var(--t-g));color:#150d2c}
+/* buttons */
+body.in-duel .sbtn,body.in-duel .chip{position:relative;overflow:hidden;font-family:var(--t-serif);letter-spacing:.08em;border:1px solid rgb(var(--t-g2));border-radius:10px;color:#241035;background:linear-gradient(180deg,#fff0c2,rgb(var(--t-g)) 55%,rgb(var(--t-l)));box-shadow:0 3px 0 #0009,0 0 12px rgb(var(--t-v) / .5)}
+body.in-duel .sbtn:disabled{opacity:.5;background:linear-gradient(180deg,var(--t-p1),var(--t-p3));color:rgb(var(--t-v2));border-color:rgb(var(--t-l));box-shadow:none}
+body.in-duel .sbtn.end:not(:disabled){background:linear-gradient(180deg,#ffb4a6,#d8402c 55%,#7a1d12);color:#fff;border-color:#ffd0c8;box-shadow:0 3px 0 #0009,0 0 12px #ff4a3a88}
+body.in-duel .sbtn:active:not(:disabled),body.in-duel .chip:active{transform:translateY(2px);box-shadow:0 1px 0 #0009}
+body.in-duel .chip.ghost{background:var(--t-p3);color:rgb(var(--t-g2));border-color:rgb(var(--t-l));box-shadow:none}
+body.in-duel #hint{color:rgb(var(--t-v2))}
+/* hand dock: fanned cards */
+body.in-duel #hand:before{background:linear-gradient(180deg,var(--t-p2),var(--t-p3));border-top:2px solid rgb(var(--t-g));box-shadow:0 -6px 18px rgb(var(--t-v) / .25)}
+.hc{transform:rotate(var(--r,0deg)) translateY(var(--y,0px))}
+.hc.sel{filter:drop-shadow(0 0 10px rgb(var(--t-g2)))}
+body.in-duel .hc.ok .mini .face{box-shadow:0 0 0 .9cqw rgb(var(--t-g2) / .75),0 0 3cqw rgb(var(--t-v) / .8)}
+/* overlays */
+body.in-duel #banner{color:rgb(var(--t-g2));font-family:var(--t-serif);text-shadow:0 0 18px rgb(var(--t-v)),0 2px 0 #000}
+body.in-duel #banner.opp{color:#ff9a9a;text-shadow:0 0 18px #ff5a5a,0 2px 0 #000}
+body.in-duel #toast{background:var(--t-p3);border-color:rgb(var(--t-g));color:rgb(var(--t-g2))}
+body.in-duel .ibox{background:linear-gradient(180deg,var(--t-p1),var(--t-p3));border-color:rgb(var(--t-g))}
+body.in-duel .ibox header{background:var(--t-p3);border-bottom-color:rgb(var(--t-g))}
+body.in-duel #inDetail{background:var(--t-p3);border-color:rgb(var(--t-l))}
+body.in-duel .itext b{color:rgb(var(--t-g2))}
+@media (prefers-reduced-motion:reduce){#duelPanel.shake,.cap.hurt,body.in-duel #zones .cell.pick{animation:none}}
+body.in-duel #hand{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:none!important;border:0!important;box-shadow:none!important}

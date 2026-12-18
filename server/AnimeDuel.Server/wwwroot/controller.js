@@ -7,9 +7,9 @@ let sel=null;      // {kind:'hand'|'mon'|'st', id}
 let mode=null;     // {type:'zone',action,cardId,row} | {type:'target',attackerId}
 let peek=null;     // card dict from tapping an opponent card
 const prev={phase:null,active:null,lp:{},cells:{}};
-const THEME_IDS=['pharaoh','cyber_dragon','red_eyes','toon_world','stardust'];
-function setTheme(id){if(!THEME_IDS.includes(id))id='pharaoh';document.body.dataset.theme=id;const picker=$('themePicker');if(picker&&picker.value!==id)picker.value=id;try{localStorage.setItem('animeDuelTheme',id)}catch{}}
-setTheme((()=>{try{return localStorage.getItem('animeDuelTheme')||'pharaoh'}catch{return 'pharaoh'}})());
+const THEME_IDS=['atem','atem2','joey','joey2','pegasus','kaiba','weevil','bonz'];
+function setTheme(id){if(!THEME_IDS.includes(id))id='atem';document.body.dataset.theme=id;if(window.applyBoardTheme)applyBoardTheme(id);const picker=$('themePicker');if(picker&&picker.value!==id)picker.value=id;try{localStorage.setItem('animeDuelTheme',id)}catch{}}
+setTheme((()=>{try{return localStorage.getItem('animeDuelTheme')||'atem'}catch{return 'atem'}})());
 $('themePicker').addEventListener('change',e=>{setTheme(e.target.value);banner(e.target.options[e.target.selectedIndex].text+' ARENA',false)});
 const PHASE_CHIP={Draw:'DP',Standby:'SP',Main1:'M1',BattleStart:'BP',BattleStep:'BP',Damage:'BP',BattleEnd:'BP',Main2:'M2',End:'EP'};
 const PHASE_BANNER={Draw:'Draw Phase',Standby:'Standby Phase',Main1:'Main Phase 1',BattleStart:'Battle Phase',Main2:'Main Phase 2',End:'End Phase'};
@@ -107,7 +107,7 @@ function renderPrivate(p){currentPrivate=p;if(sel&&!handCard(sel.id)&&!fieldMon(
 function renderAll(){document.body.classList.toggle('picking',!!mode);renderHand();renderMine();renderOppRow();renderPreview();renderActions();updateSide();syncRespond()}
 function renderHand(){const box=$('handCards');box.innerHTML='';const hand=currentPrivate?.hand||[];
  if(!hand.length){box.append(el('span','',''));return}
- for(const c of hand){const d=el('div','hc'+(sel&&sel.id===c.instanceId?' sel':'')+(isMyMainPhase()?' ok':''));d.append(miniCard(c));
+ const n=hand.length,m=(n-1)/2;let i=0;for(const c of hand){const d=el('div','hc'+(sel&&sel.id===c.instanceId?' sel':'')+(isMyMainPhase()?' ok':''));d.append(miniCard(c));const k=i++;d.style.setProperty('--r',((k-m)*Math.min(4,14/Math.max(n,1))).toFixed(1)+'deg');d.style.setProperty('--y',(Math.abs(k-m)**2*1.4).toFixed(1)+'px');
   d.onclick=()=>{if(Date.now()<dragBlock)return;peek=null;mode=null;sel=(sel&&sel.id===c.instanceId)?null:{kind:'hand',id:c.instanceId};renderAll();if(sel)d.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
   d.addEventListener('pointerdown',e=>startDrag(e,c,d));box.append(d)}}
 
@@ -158,7 +158,7 @@ function renderActions(){const box=$('actions'),hint=$('hint');box.innerHTML='';
   else if(sel.kind==='mon'){const m=fieldMon(sel.id);if(m){if(main){box.append(String(m.position).includes('FaceDown')?chip('FLIP SUMMON','flip_summon'):chip('CHANGE POSITION','change_position'))}
     if(currentPublic.phase==='BattleStep'&&m.position==='FaceUpAttack'&&!m.hasAttacked)box.append(chip('ATTACK','attack'));hint.textContent=box.children.length?'':'No action available for this monster now.'}}
   else if(sel.kind==='st'){const t=fieldSt(sel.id);if(t&&main&&t.kind==='Spell'&&t.setOnTurn!==currentPublic.turnNumber)box.append(chip('ACTIVATE','activate_field'));hint.textContent=box.children.length?'':'Nothing to do with this card yet.'}
- }else hint.textContent=main?'Tap a card in your hand to play it.':(currentPublic.phase==='Main1'?'':'');
+ }else hint.textContent='';
 }
 function onChip(act){
  if(act==='cancel')return cancel();
