@@ -79,6 +79,13 @@ function fillRow(rowId,key,items,pickFn){const row=$(rowId);row.innerHTML='';
   prev.cells[key+i]=sig;if(it&&sel&&sel.id===it.id)cell.classList.add('sel');
   if(pickFn&&pickFn(it,i))cell.classList.add('pick');
   cell.onclick=()=>onCellTap(key,i,it);row.append(cell)})}
+
+// ---------- side piles (deck / graveyard / fusion / opp S-T) ----------
+function pile(kind,label,count,fn){const d=el('div','pile '+kind+(fn?' tap':''));d.append(el('small','',label));d.append(el('b','',String(count)));if(fn)d.onclick=fn;return d}
+function addPiles(rowId,l,r){const row=$(rowId);row.prepend(l||el('div','pile none'));row.append(r||el('div','pile none'))}
+function showFusionDeck(){const m=$('dropMenu');m.innerHTML='';m.classList.add('wide');m.append(el('b','','Fusion Deck'));const list=currentPrivate?.fusionDeck||[];if(!list.length)m.append(el('p','imuted','Your Fusion Deck is empty.'));
+ list.forEach(f=>{const b=el('div','chip fus'+(f.canFuse?'':' ghost'));b.append(el('strong','',f.name+'  ·  ATK '+(f.attack??0)+' / DEF '+(f.defense??0)));b.append(el('small','','Materials: '+(f.materials||[]).join(' + ')));m.append(b)});
+ const x=el('button','chip ghost','CLOSE');x.type='button';x.onclick=()=>{m.classList.add('hidden');m.classList.remove('wide')};m.append(x);m.classList.remove('hidden')}
 function renderOppRow(){const opp=oppPlayer();const zones=opp?.monsterZones||[];const items=[];
  for(let i=0;i<5;i++){const z=zones[i];if(!z||!z.occupied){items.push(null);continue}
   const def=String(z.position||'').includes('Defense');
@@ -88,7 +95,10 @@ function renderMine(){const mons=[],sts=[];const fm=currentPrivate?.fieldMonster
  for(let i=0;i<5;i++){const m=fm.find(x=>x.zoneIndex===i);mons.push(m?{id:m.instanceId,sig:m.position+m.name,card:m,node:String(m.position).includes('FaceDown')?tileBack(true):tile(m,String(m.position).includes('Defense'))}:null);
   const t=fs.find(x=>x.zoneIndex===i);sts.push(t?{id:t.instanceId,sig:t.position+t.name,card:t,node:tile(t,false)}:null)}
  fillRow('monRow','mon',mons,mode&&mode.type==='zone'&&mode.row==='mon'?(it)=>!it||(mode.tributes||[]).includes(it.id):mode&&mode.type==='tribute'?(it)=>!!it&&!mode.chosen.includes(it.id):mode&&mode.type==='pickown'?(it)=>!!it&&!String(it.card?.position||'').includes('FaceDown'):null);
- fillRow('stRow','st',sts,mode&&mode.type==='zone'&&mode.row==='st'?(it)=>!it:null)}
+ fillRow('stRow','st',sts,mode&&mode.type==='zone'&&mode.row==='st'?(it)=>!it:null);
+ const me=(currentPublic?.players||[]).find(p=>p.id===playerId);
+ addPiles('monRow',pile('fus','FUSION',currentPrivate?.fusionDeckCount??(currentPrivate?.fusionDeck||[]).length,showFusionDeck),pile('gy','GRAVE',me?.graveyardCount||0,()=>openInspect('mygy')));
+ addPiles('stRow',null,pile('deck','DECK',currentPrivate?.deckCount??0,null))}
 
 function onCellTap(key,i,it){
  if(mode&&mode.type==='tribute'){if(key!=='mon'||!it)return cancel();const k=mode.chosen.indexOf(it.id);if(k>=0)mode.chosen.splice(k,1);else mode.chosen.push(it.id);
