@@ -102,7 +102,7 @@ body.in-duel #zones .zrow .cell,body.in-duel #zones .zrow .pile{height:100%;max-
 body.in-duel #zones .zrow .cell{border-radius:6px;padding:0;overflow:visible}
 body.in-duel #zones .zrow .cell .big{position:relative;display:block}
 body.in-duel #zones .zrow .cell .mini{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-body.in-duel #zones .zrow .cell .mini.def{transform:rotate(90deg) scale(.8);z-index:2}
+body.in-duel #zones .zrow .cell .mini.def{transform:rotate(90deg);z-index:2}
 body.in-duel #zones .zrow .cell .mini .face{border-radius:3cqw}
 body.in-duel #zones .zrow .mini.back{background:var(--t-p1);border:2px solid rgb(var(--t-g));border-radius:4px;box-shadow:inset 0 0 0 3px var(--t-p3),0 3px 6px #000a;background-image:repeating-linear-gradient(45deg,rgb(var(--t-v) / .55) 0 5px,var(--t-p1) 5px 10px)!important}
 body.in-duel #zones .zrow .cell.flash{animation:none}
@@ -131,9 +131,9 @@ body.in-duel #zones .zrow .pile{border-radius:6px}
  body.in-duel #side .sbtn{flex:1;min-height:38px;padding:6px 4px;font-size:12px}
  body.in-duel #mat{padding:5px}
  /* monsters on top, spell/trap below, then a strip with Fusion / Grave / Deck */
- body.in-duel #mat .felt{height:auto;display:grid;grid-template-rows:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.3vw,7px)}
+ body.in-duel #mat .felt{padding-left:14px;padding-right:14px;height:auto;display:grid;grid-template-rows:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.3vw,7px)}
  body.in-duel #zones .zrow{display:contents}
- body.in-duel #zones .zrow .cell{height:auto;width:100%}
+ body.in-duel #zones .zrow .cell{height:auto;width:74%;justify-self:center}
  body.in-duel #zones .zrow .pile{grid-row:3;height:40px;width:100%;aspect-ratio:auto;flex-direction:row;gap:7px}
  body.in-duel #zones .zrow .pile.none{display:none}
  body.in-duel .pile.fus{grid-column:1 / span 2}body.in-duel .pile.gy{grid-column:3}body.in-duel .pile.deck{grid-column:4 / span 2}
