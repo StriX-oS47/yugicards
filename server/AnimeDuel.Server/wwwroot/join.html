@@ -10,12 +10,11 @@
 </head>
 <body><main class="wrap" id="joinWrap" style="max-width:680px">
 <div class="brand">ANIME DUEL / PLAYER CONTROLLER</div>
-<header class="hero"><h1>Join the duel.</h1><p>Use your phone as your private player controller. Hold it sideways to play.</p></header>
+<header class="hero"><h1>Join the duel.</h1><p>Use your phone as your private player controller. Works in landscape or portrait.</p></header>
 <section class="panel" id="joinPanel"><form id="joinForm"><label class="label" for="code">ROOM CODE</label><input class="field" id="code" maxlength="6" autocomplete="off" required placeholder="ABC234" style="text-transform:uppercase;letter-spacing:.18em;font-size:24px"><label class="label" for="name">PLAYER NAME</label><input class="field" id="name" maxlength="24" autocomplete="nickname" placeholder="Your name"><label class="label" for="deck">DECK</label><select class="field" id="deck"><option value="balanced">Balanced Training (20)</option></select><p class="small" id="deckBlurb">Loading decks...</p><div id="randBox" class="hidden"><div class="rgrid"><label>Monsters<input class="field" id="rM" type="number" min="0" max="60" value="20"></label><label>Spells<input class="field" id="rS" type="number" min="0" max="60" value="10"></label><label>Traps<input class="field" id="rT" type="number" min="0" max="60" value="10"></label></div><p class="small" id="rTotal"></p></div><button class="button" id="joinButton" type="submit">Join room</button></form><div class="status" id="joinStatus"></div></section>
 </main>
 
 <div id="duelPanel" class="hidden">
- <div id="rotate"><div><span class="rot-icon">⟲</span><b>Turn your phone sideways</b><small>The duel controller plays in landscape.</small></div></div>
  <header id="topbar">
   <div class="cap me" id="meCap"><small id="meName">YOU</small><b id="meLp">8000</b></div>
   <div id="phaseStrip"><span data-p="DP">DP</span><span data-p="SP">SP</span><span data-p="M1">M1</span><span data-p="BP">BP</span><span data-p="M2">M2</span><span data-p="EP">EP</span></div>
@@ -28,8 +27,7 @@
   <section id="zones">
    <div class="zlabel" id="oppLabel"><span>OPPONENT · <span id="oppInfo">hand 0 · deck 0</span></span><span class="zbtns"><button class="zbtn" id="btnOppSt" type="button">OPP S/T</button><button class="zbtn" id="btnOppGy" type="button">OPP GRAVE</button><button class="zbtn" id="btnMyGy" type="button">MY GRAVE</button></span></div>
    <div class="zrow opp" id="oppRow" style="display:none"></div>
-   <div class="zrow mine" id="monRow"></div>
-   <div class="zrow mine st" id="stRow"></div>
+   <div id="mat"><div class="felt"><div class="zrow mine" id="monRow"></div><div class="zrow mine st" id="stRow"></div></div></div>
    <div id="actionBar"><span id="hint"></span><span id="actions"></span></div>
   </section>
   <aside id="side">

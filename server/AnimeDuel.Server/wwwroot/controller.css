@@ -8,7 +8,6 @@ body.in-duel #joinWrap{display:none}
 /* rotate hint */
 #rotate{display:none;position:absolute;inset:0;z-index:50;background:#08142b;align-items:center;justify-content:center;text-align:center}
 #rotate div{display:flex;flex-direction:column;gap:8px;align-items:center}#rotate .rot-icon{font-size:56px;color:#8ff0ff}#rotate b{font-size:18px;color:#e8bd62}#rotate small{color:#8fb4d6}
-@media (orientation:portrait){#rotate{display:flex}}
 /* top bar */
 #topbar{display:flex;align-items:center;gap:8px;padding:3px 8px;background:#081530;border-bottom:2px solid #59c9f2}
 .cap{display:flex;align-items:baseline;gap:6px;min-width:120px;padding:1px 12px;border:2px solid #4aa8d8;border-radius:999px;background:#0a1a36;position:relative;white-space:nowrap}

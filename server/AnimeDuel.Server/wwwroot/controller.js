@@ -86,14 +86,16 @@ function addPiles(rowId,l,r){const row=$(rowId);row.prepend(l||el('div','pile no
 function showFusionDeck(){const m=$('dropMenu');m.innerHTML='';m.classList.add('wide');m.append(el('b','','Fusion Deck'));const list=currentPrivate?.fusionDeck||[];if(!list.length)m.append(el('p','imuted','Your Fusion Deck is empty.'));
  list.forEach(f=>{const b=el('div','chip fus'+(f.canFuse?'':' ghost'));b.append(el('strong','',f.name+'  ·  ATK '+(f.attack??0)+' / DEF '+(f.defense??0)));b.append(el('small','','Materials: '+(f.materials||[]).join(' + ')));m.append(b)});
  const x=el('button','chip ghost','CLOSE');x.type='button';x.onclick=()=>{m.classList.add('hidden');m.classList.remove('wide')};m.append(x);m.classList.remove('hidden')}
+function zoneCard(c,defOverride){const pos=String(c.position||'');const down=pos.includes('FaceDown');const def=defOverride!==undefined?defOverride:pos.includes('Defense');
+ const n=down?backCard(def):miniCard(c);if(def&&!down)n.classList.add('def');if(def&&down)n.classList.add('def');return n}
 function renderOppRow(){const opp=oppPlayer();const zones=opp?.monsterZones||[];const items=[];
  for(let i=0;i<5;i++){const z=zones[i];if(!z||!z.occupied){items.push(null);continue}
   const def=String(z.position||'').includes('Defense');
-  items.push({id:'o'+i,sig:(z.card?.name||'down')+z.position,card:z.card,node:z.card?tile(z.card,def):tileBack(def)})}
+  items.push({id:'o'+i,sig:(z.card?.name||'down')+z.position,card:z.card,node:z.card?zoneCard(z.card,def):backCard(def)})}
  fillRow('oppRow','opp',items,mode&&mode.type==='target'?(it)=>!!it:null)}
 function renderMine(){const mons=[],sts=[];const fm=currentPrivate?.fieldMonsters||[],fs=currentPrivate?.fieldSpellTraps||[];
- for(let i=0;i<5;i++){const m=fm.find(x=>x.zoneIndex===i);mons.push(m?{id:m.instanceId,sig:m.position+m.name,card:m,node:String(m.position).includes('FaceDown')?tileBack(true):tile(m,String(m.position).includes('Defense'))}:null);
-  const t=fs.find(x=>x.zoneIndex===i);sts.push(t?{id:t.instanceId,sig:t.position+t.name,card:t,node:tile(t,false)}:null)}
+ for(let i=0;i<5;i++){const m=fm.find(x=>x.zoneIndex===i);mons.push(m?{id:m.instanceId,sig:m.position+m.name,card:m,node:zoneCard(m)}:null);
+  const t=fs.find(x=>x.zoneIndex===i);sts.push(t?{id:t.instanceId,sig:t.position+t.name,card:t,node:zoneCard(t)}:null)}
  fillRow('monRow','mon',mons,mode&&mode.type==='zone'&&mode.row==='mon'?(it)=>!it||(mode.tributes||[]).includes(it.id):mode&&mode.type==='tribute'?(it)=>!!it&&!mode.chosen.includes(it.id):mode&&mode.type==='pickown'?(it)=>!!it&&!String(it.card?.position||'').includes('FaceDown'):null);
  fillRow('stRow','st',sts,mode&&mode.type==='zone'&&mode.row==='st'?(it)=>!it:null);
  const me=(currentPublic?.players||[]).find(p=>p.id===playerId);
@@ -186,7 +188,7 @@ function sendAction(action,cardInstanceId=null,zoneIndex=null,targetZoneIndex=nu
 $('btnBattle').onclick=()=>sendAction('enter_battle_phase');
 $('btnMain2').onclick=()=>sendAction('enter_main2');
 $('btnEnd').onclick=()=>{if(!socket||socket.readyState!==WebSocket.OPEN)return;socket.send(JSON.stringify({protocol:2,type:'action',payload:{action:'end_turn',expectedStateVersion:stateVersion}}));$('btnEnd').disabled=true;mode=null;sel=null;renderAll()};
-$('btnFs').onclick=()=>{try{document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch{}};
+$('btnFs').onclick=()=>{try{document.documentElement.requestFullscreen().then(()=>{}).catch(()=>{})}catch{}};
 // A refresh can recover the rotated, single-use credential issued after authentication.
 window.addEventListener('load',()=>{const token=sessionStorage.getItem('animeDuelPlayerToken');if(token){playerId=sessionStorage.getItem('animeDuelPlayerId');showDuel();connect(token)}});
 

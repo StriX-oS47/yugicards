@@ -36,7 +36,6 @@ body.in-duel #btnFs{border-color:rgb(var(--t-g) / .6);color:rgb(var(--t-g2));bac
 body.in-duel #preview{background:var(--t-p3);border:1px solid rgb(var(--t-l));box-shadow:inset 0 0 18px rgb(var(--t-v) / .15),0 4px 12px #0008}
 body.in-duel #pvText b{color:rgb(var(--t-g2));font-family:var(--t-serif)}body.in-duel #pvText .meta{color:rgb(var(--t-v2))}body.in-duel #pvText p{color:#e8dcc4}
 body.in-duel #zones{position:relative}
-body.in-duel #zones:before{content:"";position:absolute;inset:6% 12%;opacity:.13;pointer-events:none;background:var(--t-wm) center/auto 100% no-repeat}
 body.in-duel #zones .zrow .cell{border:1px dashed rgb(var(--t-l2) / .75);border-radius:6px;background:rgb(var(--t-p3r) / .7);box-shadow:inset 0 2px 8px #000}
 body.in-duel #zones .zrow.st .cell{border-color:#3aa0ad99;background:#07191fcc}
 body.in-duel #zones .zrow .cell:empty:after{content:"◇";color:rgb(var(--t-g) / .28);font-size:clamp(14px,4vh,26px)}
@@ -80,9 +79,64 @@ body.in-duel .pile.tap{cursor:pointer}body.in-duel .pile.tap:active{transform:sc
 body.in-duel .pile.gy{border-color:#c9d3ec99}
 body.in-duel .pile.fus{border-color:rgb(var(--t-v) / .9)}
 body.in-duel .pile.none{visibility:hidden}
-body.in-duel #zones{grid-template-rows:24px minmax(0,1.1fr) minmax(0,.9fr) 32px}
 body.in-duel #oppLabel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,5fr) minmax(0,.78fr);gap:5px;align-items:center}
 body.in-duel #oppLabel>span:first-child{grid-column:2;grid-row:1;text-align:center}
 body.in-duel #oppLabel .zbtns{display:contents}
 body.in-duel #btnOppSt{grid-column:1;grid-row:1}body.in-duel #btnOppGy{grid-column:3;grid-row:1}body.in-duel #btnMyGy{display:none}
 body.in-duel #oppLabel .zbtn{height:100%;padding:0 2px;border-radius:5px;border:1px solid rgb(var(--t-g) / .7);background:linear-gradient(160deg,var(--t-p2),var(--t-p3));color:rgb(var(--t-g2));font:700 clamp(6px,1.9vh,9px) var(--t-serif);letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+
+/* ---- bordered play mat: studded rim + felt, 7 columns x 2 rows of card-shaped zones ---- */
+body.in-duel #zones{grid-template-rows:24px minmax(0,1fr);gap:4px}
+body.in-duel #actionBar{display:none;position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:12;max-width:94%;padding:4px 10px;border-radius:999px;border:1px solid rgb(var(--t-g));background:var(--t-p3);box-shadow:0 4px 14px #000c,0 0 14px rgb(var(--t-v) / .5)}
+body.in-duel #actionBar:has(#hint:not(:empty)),body.in-duel #actionBar:has(#actions>*){display:flex}
+body.in-duel #hint{color:rgb(var(--t-g2));white-space:nowrap}
+body.in-duel #mat{position:relative;min-height:0;padding:7px;border-radius:15px;border:2px solid rgb(var(--t-g));
+ background:radial-gradient(circle,#fff3c9 0 .9px,rgb(var(--t-g)) 1.7px,rgb(var(--t-l)) 3px,transparent 3.6px) 0 0/13px 13px,linear-gradient(160deg,var(--t-b1),var(--t-b2));
+ box-shadow:0 0 0 2px #120a05,inset 0 2px 0 #ffffff33,0 10px 22px -6px #000,0 0 22px rgb(var(--t-v) / .25)}
+body.in-duel #mat .felt{position:relative;height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(3px,1.4vh,7px);padding:clamp(4px,1.6vh,9px) clamp(4px,1.2vw,10px);border-radius:9px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,rgb(var(--t-v) / .22),transparent 70%),linear-gradient(180deg,var(--t-p2),var(--t-p3));box-shadow:inset 0 0 18px #000c,inset 0 0 0 1px rgb(var(--t-g) / .5)}
+body.in-duel #mat .felt:before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background:var(--t-wm) center/auto 78% no-repeat}
+body.in-duel #mat .felt:after{content:"";position:absolute;inset:4px;border:1px dashed rgb(var(--t-g) / .33);border-radius:7px;pointer-events:none}
+body.in-duel #zones .zrow{position:relative;z-index:1;min-height:0;gap:clamp(3px,1vw,7px);grid-template-columns:minmax(0,.84fr) repeat(5,minmax(0,1fr)) minmax(0,.84fr)}
+body.in-duel #zones .zrow .cell,body.in-duel #zones .zrow .pile{height:100%;max-width:100%;aspect-ratio:59/86;justify-self:center;align-self:center}
+body.in-duel #zones .zrow .cell{border-radius:6px;padding:0;overflow:visible}
+body.in-duel #zones .zrow .cell .big{position:relative;display:block}
+body.in-duel #zones .zrow .cell .mini{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+body.in-duel #zones .zrow .cell .mini.def{transform:rotate(90deg) scale(.686)}
+body.in-duel #zones .zrow .cell .mini .face{border-radius:3cqw}
+body.in-duel #zones .zrow .mini.back{background:var(--t-p1);border:2px solid rgb(var(--t-g));border-radius:4px;box-shadow:inset 0 0 0 3px var(--t-p3),0 3px 6px #000a;background-image:repeating-linear-gradient(45deg,rgb(var(--t-v) / .55) 0 5px,var(--t-p1) 5px 10px)!important}
+body.in-duel #zones .zrow .cell.flash{animation:none}
+body.in-duel #zones .zrow.st .cell:empty:after{content:"✦"}
+body.in-duel #zones .zrow .pile{border-radius:6px}
+
+/* ---- portrait phones: stacked layout (landscape stays as above) ---- */
+@media (orientation:portrait){
+ body.in-duel #duelPanel{grid-template-rows:auto minmax(0,1fr);--cw:clamp(58px,17.5vw,92px)}
+ body.in-duel #topbar{flex-wrap:wrap;gap:5px 6px;padding:6px 10px 2px}
+ body.in-duel .cap,body.in-duel .cap.opp{flex:1 1 44%;min-width:0;margin:0;padding-left:5px;padding-right:12px}
+ body.in-duel .cap.opp{padding-left:12px;padding-right:5px}
+ body.in-duel .cap b{font-size:17px}
+ body.in-duel .cap small{max-width:58px}
+ body.in-duel #phaseStrip{order:3;flex:1 1 190px;margin:0;gap:4px;justify-content:center}
+ body.in-duel #phaseStrip span{min-width:0;flex:1;padding:6px 2px;font-size:9px;text-align:center}
+ body.in-duel #themePicker{order:4;max-width:84px}body.in-duel #btnFs{order:5}body.in-duel #dot{order:6}
+ body.in-duel #mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"zn" "sd" "pv";gap:8px;padding:6px 10px calc(var(--cw)*1.2 + 6px)}
+ body.in-duel #zones{grid-area:zn;grid-template-rows:26px auto auto}
+ body.in-duel #actionBar{position:static;transform:none;justify-self:center;margin-top:2px}
+ body.in-duel #oppLabel .zbtn{font-size:6.5px;letter-spacing:0;white-space:normal;line-height:1.05}
+ body.in-duel #preview{grid-area:pv;flex-direction:row;align-items:flex-start;gap:10px;min-height:0;padding:8px}
+ body.in-duel #pvCard{flex:0 0 min(34%,150px)}
+ body.in-duel #pvText p{font-size:12px}body.in-duel #pvText b{font-size:15px}body.in-duel #pvText .meta{font-size:11px}
+ body.in-duel #side{grid-area:sd;flex-direction:row;gap:8px}
+ body.in-duel #side .sbtn{flex:1;min-height:38px;padding:6px 4px;font-size:12px}
+ body.in-duel #mat{padding:5px}
+ /* monsters on top, spell/trap below, then a strip with Fusion / Grave / Deck */
+ body.in-duel #mat .felt{height:auto;display:grid;grid-template-rows:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.3vw,7px)}
+ body.in-duel #zones .zrow{display:contents}
+ body.in-duel #zones .zrow .cell{height:auto;width:100%}
+ body.in-duel #zones .zrow .pile{grid-row:3;height:40px;width:100%;aspect-ratio:auto;flex-direction:row;gap:7px}
+ body.in-duel #zones .zrow .pile.none{display:none}
+ body.in-duel .pile.fus{grid-column:1 / span 2}body.in-duel .pile.gy{grid-column:3}body.in-duel .pile.deck{grid-column:4 / span 2}
+ body.in-duel .pile small{font-size:8px;letter-spacing:.06em}body.in-duel .pile b{font-size:16px}
+ body.in-duel .fl{display:none}
+}
