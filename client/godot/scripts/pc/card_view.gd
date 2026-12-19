@@ -5,6 +5,8 @@ extends Control
 signal hover_started(view)
 signal hover_ended(view)
 
+const CardArt = preload("res://scripts/pc/card_art.gd")
+
 const ASPECT := 0.69
 const FRAME_MONSTER := Color("#c99a45")
 const FRAME_SPELL := Color("#1f9a80")
@@ -62,6 +64,12 @@ func set_slot(label: String, new_count: int = -1) -> void:
     card = {}
     rotated = false
     queue_redraw()
+
+func art_ready(_id: String) -> void:
+    queue_redraw()
+
+func _card_id() -> String:
+    return str(card.get("id", card.get("Id", "")))
 
 func _kind_color(kind: String) -> Color:
     match kind:
@@ -128,6 +136,10 @@ func _draw_back(r: Rect2) -> void:
     draw_circle(c, r.size.x * 0.07, Color("#fff1c4"))
 
 func _draw_face(r: Rect2) -> void:
+    var tex: Texture2D = CardArt.texture_for(_card_id(), self)
+    if tex != null:
+        draw_texture_rect(tex, r, false)
+        return
     var kind := str(card.get("kind", "Monster"))
     var frame := _kind_color(kind)
     var w := r.size.x

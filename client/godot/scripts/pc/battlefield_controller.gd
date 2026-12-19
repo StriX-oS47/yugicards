@@ -5,6 +5,7 @@ const CardView = preload("res://scripts/pc/card_view.gd")
 const LPBar = preload("res://scripts/pc/lp_bar.gd")
 const PhaseChip = preload("res://scripts/pc/phase_chip.gd")
 const BoardBackground = preload("res://scripts/pc/board_background.gd")
+const CardArt = preload("res://scripts/pc/card_art.gd")
 
 @export var server_http_url := "http://127.0.0.1:8080"
 
@@ -56,6 +57,9 @@ var http_room: HTTPRequest
 var http_network: HTTPRequest
 
 func _ready() -> void:
+    var art := CardArt.new()
+    art.base_url = server_http_url
+    add_child(art)
     _build_interface()
     http_room = HTTPRequest.new()
     add_child(http_room)
