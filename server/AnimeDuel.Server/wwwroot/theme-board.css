@@ -140,3 +140,11 @@ body.in-duel #zones .zrow .pile{border-radius:6px}
  body.in-duel .pile small{font-size:8px;letter-spacing:.06em}body.in-duel .pile b{font-size:16px}
  body.in-duel .fl{display:none}
 }
+
+/* ---- real card images: full card in hand/preview/inspect, small card on the mat ---- */
+.mini.has-full,.mini.has-mini{background-repeat:no-repeat;background-position:center;border-radius:5% / 3.5%}
+.mini.has-full{background-size:100% 100%}.mini.has-mini{background-size:cover}
+.mini.has-full .face,.mini.has-mini .face{visibility:hidden}
+.mini .zst{display:none}
+.mini.has-mini .zst{display:block;position:absolute;left:0;right:0;bottom:0;padding:1px 0;text-align:center;font:800 15cqw/1.25 ui-monospace,Consolas,monospace;color:#fff;background:#000b;text-shadow:0 1px 2px #000}
+.hc.ok .mini.has-full{filter:drop-shadow(0 0 3cqw #59e0ff)}

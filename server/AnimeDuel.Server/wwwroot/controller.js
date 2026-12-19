@@ -43,13 +43,23 @@ const artCache={};
 function artUrls(id){return ['png','jpg','jpeg','webp','bmp'].map(e=>'/cardart/'+encodeURIComponent(id)+'.'+e)}
 function loadArt(id,node){if(!id)return;if(artCache[id]===null)return;if(artCache[id]){node.style.backgroundImage='url("'+artCache[id]+'")';node.classList.add('has-art');return}
  const urls=artUrls(id);const tryNext=i=>{if(i>=urls.length){artCache[id]=null;return}const im=new Image();im.onload=()=>{artCache[id]=urls[i];node.style.backgroundImage='url("'+urls[i]+'")';node.classList.add('has-art')};im.onerror=()=>tryNext(i+1);im.src=urls[i]};tryNext(0)}
-function miniCard(c){const kind=String(c.kind||'Monster').toLowerCase();const attr=String(c.attribute||c.Attribute||'').toUpperCase();
+const imgCache={},imgWait={};
+function probe(key,urls,ok,fail){if(imgCache[key])return ok(imgCache[key]);if(imgCache[key]===null)return fail&&fail();
+ if(imgWait[key]){imgWait[key].push([ok,fail]);return}imgWait[key]=[[ok,fail]];
+ const done=u=>{imgCache[key]=u;const w=imgWait[key];delete imgWait[key];w.forEach(([o,f])=>u?o(u):f&&f())};
+ const next=i=>{if(i>=urls.length)return done(null);const im=new Image();im.onload=()=>done(urls[i]);im.onerror=()=>next(i+1);im.src=urls[i]};next(0)}
+const ART_EXT=['bmp','png','jpg','jpeg','webp'];
+function loadFull(id,node){if(!id)return;probe('f:'+id,ART_EXT.map(e=>'/cardart/'+encodeURIComponent(id)+'.'+e),u=>{node.style.backgroundImage='url("'+u+'")';node.classList.add('has-full')})}
+function loadMini(id,node){if(!id)return;probe('m:'+id,ART_EXT.map(e=>'/cardart/'+encodeURIComponent(id)+'_mini.'+e),u=>{node.style.backgroundImage='url("'+u+'")';node.classList.add('has-mini')},()=>loadFull(id,node))}
+function miniCard(c,where){const kind=String(c.kind||'Monster').toLowerCase();const attr=String(c.attribute||c.Attribute||'').toUpperCase();
  const outer=el('div','mini kind-'+kind);const d=el('div','face');outer.append(d);
  const top=el('div','top');top.append(el('div','nm',c.name||c.Name||'?'));
  const orb=el('i','orb',kind==='monster'?(attr[0]||'?'):(kind==='spell'?'✦':'✖'));if(kind==='monster'&&ATTR[attr])orb.style.background='radial-gradient(circle at 35% 30%,#fff8,'+ATTR[attr][0]+' 40%,'+ATTR[attr][1]+')';top.append(orb);d.append(top);
  const lvl=Number(c.level??c.Level)||0;d.append(el('div','stars',kind==='monster'?'★'.repeat(Math.min(lvl,12)):'['+kind.toUpperCase()+' CARD]'));
- const art=el('div','art');const pal=kind==='monster'?(ATTR[attr]||['#8aa0c0','#26324a']):KIND_ART[kind];art.style.setProperty('--a1',pal[0]);art.style.setProperty('--a2',pal[1]);art.append(el('span','glyph',kind==='monster'?'⚔':kind==='spell'?'✦':'✖'));d.append(art);loadArt(c.id||c.Id,art);
- if(kind==='monster')d.append(el('div','st','ATK '+(c.attack??c.Attack??0)+' / DEF '+(c.defense??c.Defense??0)));return outer}
+ const art=el('div','art');const pal=kind==='monster'?(ATTR[attr]||['#8aa0c0','#26324a']):KIND_ART[kind];art.style.setProperty('--a1',pal[0]);art.style.setProperty('--a2',pal[1]);art.append(el('span','glyph',kind==='monster'?'⚔':kind==='spell'?'✦':'✖'));d.append(art);
+ if(kind==='monster')d.append(el('div','st','ATK '+(c.attack??c.Attack??0)+' / DEF '+(c.defense??c.Defense??0)));
+ if(where==='mat'){if(kind==='monster')outer.append(el('div','zst',(c.attack??c.Attack??0)+'/'+(c.defense??c.Defense??0)));loadMini(c.id||c.Id,outer)}else loadFull(c.id||c.Id,outer);
+ return outer}
 function tile(c,defense){const kind=String(c.kind||'Monster').toLowerCase();const d=el('div','tile kind-'+kind+(defense?' def':''));d.append(el('b','',c.name||'?'));d.append(el('span','',kind==='monster'?(defense?'DEF '+(c.defense??0):'ATK '+(c.attack??0)):kind.toUpperCase()));return d}
 function tileBack(defense){const d=el('div','tile back');d.append(el('span','',defense?'SET · DEF':'SET'));return d}
 function backCard(defense){return el('div','mini back'+(defense?' def':''))}
@@ -87,7 +97,7 @@ function showFusionDeck(){const m=$('dropMenu');m.innerHTML='';m.classList.add('
  list.forEach(f=>{const b=el('div','chip fus'+(f.canFuse?'':' ghost'));b.append(el('strong','',f.name+'  ·  ATK '+(f.attack??0)+' / DEF '+(f.defense??0)));b.append(el('small','','Materials: '+(f.materials||[]).join(' + ')));m.append(b)});
  const x=el('button','chip ghost','CLOSE');x.type='button';x.onclick=()=>{m.classList.add('hidden');m.classList.remove('wide')};m.append(x);m.classList.remove('hidden')}
 function zoneCard(c,defOverride){const pos=String(c.position||'');const down=pos.includes('FaceDown');const def=defOverride!==undefined?defOverride:pos.includes('Defense');
- const n=down?backCard(def):miniCard(c);if(def&&!down)n.classList.add('def');if(def&&down)n.classList.add('def');return n}
+ const n=down?backCard(def):miniCard(c,'mat');if(def&&!down)n.classList.add('def');if(def&&down)n.classList.add('def');return n}
 function renderOppRow(){const opp=oppPlayer();const zones=opp?.monsterZones||[];const items=[];
  for(let i=0;i<5;i++){const z=zones[i];if(!z||!z.occupied){items.push(null);continue}
   const def=String(z.position||'').includes('Defense');

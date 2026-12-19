@@ -7,12 +7,15 @@ Inputs (all on your PC):
   --mapping  card_mapping.json             (which bmp files exist as full / mini)
 Optional:
   --art-full DIR   folder with the 200x290 BMPs; matching files are COPIED to the server's cardart folder
+  --art-mini DIR   folder with the small BMPs (used on the phone's play mat); copied as <id>_mini.bmp.
+                   If you leave it out, a sibling folder called "mini" next to --art-full is tried.
 
 Outputs:
   data/cards/local_pack_cards.json   card definitions (id = bmp file name without extension, e.g. lob002)
   data/cards/packs.json              the packs shown in the join screen
   data/cards/local_effects.json      effect ids for the few spells/traps the engine can already run
-  server/AnimeDuel.Server/wwwroot/cardart/<id>.bmp   (only with --art-full)
+  server/AnimeDuel.Server/wwwroot/cardart/<id>.bmp        (only with --art-full)  full card: phone hand/preview + Godot
+  server/AnimeDuel.Server/wwwroot/cardart/<id>_mini.bmp   (only with --art-mini)  small card: phone play mat
 
 Usage (from the repo root):
   pip install openpyxl
@@ -72,7 +75,7 @@ def read_list(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--xlsx", required=True); ap.add_argument("--list", required=True); ap.add_argument("--mapping", required=True)
-    ap.add_argument("--art-full"); ap.add_argument("--out", default="data/cards")
+    ap.add_argument("--art-full"); ap.add_argument("--art-mini"); ap.add_argument("--out", default="data/cards")
     ap.add_argument("--cardart", default="server/AnimeDuel.Server/wwwroot/cardart")
     a = ap.parse_args()
 
@@ -132,16 +135,30 @@ def main():
         n = sum(x['qty'] for x in p['main'])
         print(f"  {p['id']:8} {len(p['main'])} unique, {n} cards + {len(p['fusion'])} fusion (padded to 40 by the server)")
 
-    if a.art_full:
+    def copy_art(src_dir, suffix, label):
         dst = Path(a.cardart); dst.mkdir(parents=True, exist_ok=True)
-        src = Path(a.art_full); done = 0
+        src = Path(src_dir); done = 0
         for stem in copy_list:
-            for cand in (src / f"{stem}.bmp", src / f"{stem.upper()}.bmp"):
+            for cand in (src / f"{stem}.bmp", src / f"{stem.upper()}.bmp", src / f"{stem}.BMP"):
                 if cand.exists():
-                    shutil.copyfile(cand, dst / f"{stem}.bmp"); done += 1; break
+                    shutil.copyfile(cand, dst / f"{stem}{suffix}.bmp"); done += 1; break
             else:
-                problems.append(f"art: no file for {stem} in {src}")
-        print(f"copied {done} images to {dst}")
+                problems.append(f"{label}: no file for {stem} in {src}")
+        print(f"copied {done} {label} images to {dst}")
+
+    if a.art_full:
+        copy_art(a.art_full, "", "full")
+        mini_dir = a.art_mini
+        if not mini_dir:
+            guess = Path(a.art_full).parent / "mini"
+            if guess.is_dir():
+                mini_dir = str(guess); print(f"using mini folder {guess}")
+        if mini_dir:
+            copy_art(mini_dir, "_mini", "mini")
+        else:
+            problems.append("mini: no --art-mini folder given (the phone mat will show the full card instead)")
+    elif a.art_mini:
+        copy_art(a.art_mini, "_mini", "mini")
     for p in problems:
         print("note:", p)
 
